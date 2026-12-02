@@ -27,8 +27,6 @@ const PAGES = ['/', '/services', '/projects', '/projects/kitchen-skylights', '/a
 
   await page.goto(base + '/', { waitUntil: 'load' });
   await wait(page, 1500);
-  const badge = await page.locator('text=PLACEHOLDER — replace with video').count();
-  check('hero shows placeholder image + dev badge', badge === 1 && (await page.locator('[data-hero-media] img').count()) === 1);
 
   // header: transparent at top → solid after scroll; hides on scroll down, shows on scroll up
   const hdr = page.locator('header').first();
@@ -111,14 +109,6 @@ const PAGES = ['/', '/services', '/projects', '/projects/kitchen-skylights', '/a
   await page.goto(base + '/projects/kitchen-skylights', { waitUntil: 'load' });
   check('project detail shows dev placeholder banner', (await page.locator('text=PLACEHOLDER PROJECT').count()) === 1);
 
-  // videoSrc renders <video>
-  await page.goto(base + '/dev/hero-video', { waitUntil: 'load' });
-  const vid = await page.evaluate(() => {
-    const v = document.querySelector('[data-hero-media] video');
-    return v ? { muted: v.muted, loop: v.loop, playsInline: v.playsInline, autoplay: v.autoplay, poster: !!v.getAttribute('poster'), preload: v.getAttribute('preload') } : null;
-  });
-  check('passing videoSrc renders <video autoplay muted loop playsInline preload=metadata poster>', !!vid && vid.muted && vid.loop && vid.playsInline && vid.autoplay && vid.poster && vid.preload === 'metadata', JSON.stringify(vid));
-
   // keyboard: skip link + visible focus
   await page.goto(base + '/', { waitUntil: 'load' });
   await page.keyboard.press('Tab');
@@ -140,7 +130,8 @@ const PAGES = ['/', '/services', '/projects', '/projects/kitchen-skylights', '/a
   await wait(page, 1200);
   const bar = page.locator('div.fixed.bottom-0.md\\:hidden');
   const barHiddenAtTop = await bar.evaluate((b) => b.getBoundingClientRect().top >= innerHeight - 1);
-  await page.evaluate(() => window.scrollTo(0, innerHeight * 1.3));
+  // the hero drifts down at half speed as it scrolls away, so it clears the screen near 1.6 screens
+  await page.evaluate(() => window.scrollTo(0, innerHeight * 1.8));
   await wait(page, 900);
   const barShown = await bar.evaluate((b) => b.getBoundingClientRect().bottom <= innerHeight + 1 && b.getBoundingClientRect().top < innerHeight - 10);
   check('sticky call bar hidden over hero, shown after it', barHiddenAtTop && barShown);

@@ -75,3 +75,13 @@ export const closingCta = {
   image: '10-cta-dusk',
   imageAlt: 'A hillside home at dusk with warm light glowing through its skylights',
 };
+
+// Home hero (components/home/HeroIntro). Dark text: the footage is pale plaster.
+export const homeHero = {
+  eyebrow: 'San Diego County',
+  headline: ['Bringing Light', 'Into Every Space'],
+  subline: 'Custom skylight design, installation and repair. Planned, built and finished by our own team.',
+  primaryCta: { label: 'Get a Free Quote', href: '/contact' },
+  phoneCtaPrefix: 'Call',
+  videoLabel: 'Looking up through a plaster light well to a skylight, then into a bright bedroom, a coffee mug in the sun and a living room',
+};

@@ -394,6 +394,7 @@
 
 /* Design Pass 2 — site-wide film grain: tiled feTurbulence noise, ~4%, never interactive */
 .grain {
+  transition: opacity 0.8s ease;
   pointer-events: none;
   position: fixed;
   inset: -50%;
@@ -494,109 +495,111 @@
   stroke-width: 1px;
 }
 
-/* "Window" preloader (components/preloader/Preloader). Hidden unless the <head> script armed it.
-   Sizes are the prototype's cqw as vw (full-viewport layer); phones keep the same composition. */
-.preloader {
+/* Home intro (components/home/HeroIntro). The <head> script adds html.sp-preloading before first
+   paint on a session's first Home visit (not for reduced motion), so the server HTML already shows
+   the black overlay and hides the hero UI, header and call bar: no flash of the bright poster. */
+.hero-intro-art {
   display: none;
 }
-html.sp-preloading .preloader {
+html.sp-preloading .hero-intro-art {
   display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 120; /* over the header (50) and the route wipe (100) */
-  color: theme('colors.cream');
-  /* failsafe if JS never runs: get out of the way after 8s (JS cancels this on mount) */
-  animation: sp-preloader-failsafe 0.4s ease 8s forwards;
 }
-@keyframes sp-preloader-failsafe {
+html.sp-preloading [data-hero-ui],
+html.sp-preloading [data-hero-fade],
+html.sp-preloading .grain,
+html.sp-preloading .site-header,
+html.sp-preloading [data-sticky-call] {
+  opacity: 0;
+  pointer-events: none;
+}
+/* failsafe if JS never runs: get the overlay out of the way and show the page after 8s */
+html.sp-preloading:not(.sp-intro-js) .hero-intro-art {
+  animation: sp-intro-failsafe-out 0.4s ease 8s forwards;
+}
+html.sp-preloading:not(.sp-intro-js) [data-hero-ui],
+html.sp-preloading:not(.sp-intro-js) [data-hero-fade],
+html.sp-preloading:not(.sp-intro-js) .site-header {
+  animation: sp-intro-failsafe-in 0.4s ease 8s forwards;
+}
+@keyframes sp-intro-failsafe-out {
   to {
     opacity: 0;
     visibility: hidden;
   }
 }
+@keyframes sp-intro-failsafe-in {
+  to {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
 html.sp-locked {
   overflow: hidden; /* touch devices scroll natively (no Lenis) */
 }
-.pl-cover {
+/* line art draws on with stroke-dashoffset (every path has pathLength 1) */
+.hi-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+/* Home hero cream fade: transparent at the top of its band, easing in to 0.7 at the very bottom.
+   Desktop: bottom 30% of the hero (the skylight glass, y 338 to 742 of 1076, stays untouched).
+   Phones: bottom 48%, behind the stacked copy. */
+.hero-fade {
+  height: 48%;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 238, 226, 0) 0%,
+    rgba(244, 238, 226, 0.03) 20%,
+    rgba(244, 238, 226, 0.1) 38%,
+    rgba(244, 238, 226, 0.22) 55%,
+    rgba(244, 238, 226, 0.38) 70%,
+    rgba(244, 238, 226, 0.55) 85%,
+    rgba(244, 238, 226, 0.7) 100%
+  );
+}
+@media (min-width: 768px) {
+  .hero-fade {
+    height: 30%;
+  }
+}
+@media (max-width: 767px) {
+  .hero-copy {
+    display: block;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+  .hero-title {
+    font-size: clamp(32px, 10.26vw, 44px); /* 40px at 390 wide */
+    line-height: 1;
+  }
+}
+/* a soft cream patch behind each copy group only (never the glass, never the full width): a
+   blurred box hugging the text, so the footage still reads around and between the groups */
+.hero-plate {
+  position: relative; /* no isolation: both patches sit under all of the hero copy (z -1 in [data-hero-ui]) */
+}
+.hero-plate::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  background: theme('colors.ink');
+  inset: -26px -34px;
+  z-index: -1;
+  border-radius: 48px;
+  background: rgba(244, 238, 226, 0.72);
+  filter: blur(22px);
+  pointer-events: none;
 }
-.pl-content {
-  position: absolute;
-  inset: 0;
+/* hero copy that misses 4.5:1 on some shot of the footage gets a soft cream halo (not a bigger fade) */
+.hero-glow {
+  text-shadow: 0 0 12px rgba(244, 238, 226, 0.9);
 }
-.pl-center {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-55%);
-  text-align: center;
-}
-.pl-line {
-  margin: 0;
-  font-family: theme('fontFamily.display');
-  font-weight: 300;
-  font-size: max(34px, 4.6vw);
-  line-height: 1.1;
-  opacity: 0;
-}
-.pl-slot {
-  display: inline-grid;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-  text-align: center;
-}
-.pl-slot > span {
-  grid-area: 1 / 1;
-  font-style: italic;
-}
-.pl-slot > span + span {
-  transform: translateY(115%);
-}
-.pl-bar {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: max(6.4vw, 76px);
-  height: 1px;
-  background: rgba(249, 244, 238, 0.18);
-}
-.pl-fill {
-  position: absolute;
-  inset: 0;
-  background: theme('colors.cream');
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-.pl-corner {
-  position: absolute;
-  bottom: max(3vw, 24px);
-  font-family: theme('fontFamily.sans');
-  font-size: max(11px, 0.74vw);
-  font-weight: 500;
-  line-height: 1.55;
-  letter-spacing: 0.04em;
-  color: rgba(249, 244, 238, 0.55);
-  opacity: 0;
-}
-.pl-corner b {
-  display: block;
-  font-weight: 600;
-  color: theme('colors.cream');
-}
-.pl-l {
-  left: var(--gutter);
-}
-.pl-r {
-  right: var(--gutter);
-  text-align: right;
-}
-.pl-num {
-  font-variant-numeric: tabular-nums;
+/* hero primary button on the pale footage: solid dark, cream label */
+.btn.btn--solid {
+  --btn-fg: #f4f1ea;
+  --btn-fg-hover: #f4f1ea;
+  --btn-fill: #3a2f2d;
+  --btn-line: #1e1b16;
+  background: #1e1b16;
 }
 
 /* Pass 4 — route-change wipe panel (components/motion/PageTransition) */

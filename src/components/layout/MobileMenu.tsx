@@ -8,8 +8,8 @@ import { cta, nav, site } from '@/content/site';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
 import { useUI } from './UIContext';
 
-const CLOSED = 'circle(0% at calc(100% - 44px) 36px)';
-const OPEN = 'circle(150% at calc(100% - 44px) 36px)';
+const CLOSED = 'circle(0% at 32px 36px)';
+const OPEN = 'circle(150% at 32px 36px)';
 
 /**
  * Full-screen solid-ink overlay (Lenval's computed menu: solid ink panel + 60% black dimmer,
@@ -106,11 +106,12 @@ export function MobileMenu() {
       aria-hidden={!menuOpen}
       className="invisible fixed inset-0 z-[60] flex flex-col bg-ink text-cream opacity-0 md:hidden"
     >
-      <div className="flex h-[72px] items-center justify-between px-gutter">
-        <Logo />
-        <button type="button" data-menu-close className="link-draw type-nav pt-1.5" onClick={close}>
+      {/* mirrors the mobile header: close where the menu button was, wordmark centred */}
+      <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-gutter">
+        <button type="button" data-menu-close className="link-draw type-nav flex min-h-11 items-center justify-self-start" onClick={close}>
           Close
         </button>
+        <Logo />
       </div>
 
       <nav aria-label="Mobile" className="px-gutter pt-u-64">

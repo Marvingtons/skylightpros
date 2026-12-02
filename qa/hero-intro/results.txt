@@ -1,0 +1,159 @@
+1440x900 @700ms (actual 702): overlay=true locked=true header=0 video paused t=0.00
+PASS  1440x900 @700ms: intro background at bottom centre is rgb(5,5,5) (target #050505 ±2)
+PASS  1440x900: stacking poster < video < fade < overlay < text (z 1 / 10 / 20)
+PASS  1440x900: fade and hero text at opacity 0 during the intro (0, 0)
+1440x900 @1400ms (actual 1400): overlay=true locked=true header=0 video paused t=0.00
+PASS  1440x900 @1400ms: intro background at bottom centre is rgb(5,5,5) (target #050505 ±2)
+PASS  1440x900: logo inside the screen, 540.4px clear at the nearer side (min 24)
+1440x900 @1900ms (actual 1901): overlay=true locked=true header=0 video paused t=0.00
+PASS  1440x900: scroll locked during the intro
+PASS  1440x900: header hidden during the intro
+PASS  1440x900: video not playing before hand-off
+1440x900 @2900ms (actual 2902): overlay=true locked=true header=0 video paused t=0.00
+1440x900 @3470ms (actual 3472): overlay=true locked=false header=0 video playing t=0.11
+1440x900 @3600ms (actual 3616): overlay=true locked=false header=0.333203 video playing t=0.34
+1440x900 @9000ms (actual 9001): overlay=false locked=false header=1 video playing t=5.75
+PASS  1440x900: video playing at 9000ms (5.75s → 6.15s), hero-desktop-v1.mp4
+PASS  1440x900: overlay unmounted, scroll restored, header shown
+PASS  1440x900: hand-off at 3503ms (target 3500)
+PASS  1440x900: no jump at hand-off (overlay poster vs video frame 0, top 30% mean abs diff 1.21/255)
+NOTE  1440x900: known missing file: 404 http://localhost:3110/videos/shadow-olive.mp4
+PASS  1440x900: no console errors
+PASS  1440x900: fade is the bottom 30.0% (want 30%), max diff above its line 0, mean diff in the bottom 20px 62.9
+PASS  1440x900: nothing overflows horizontally (scrollWidth 1440)
+PASS  1440x900: headline 57.6px / line-height 0.75, 2 lines, not clipped
+PASS  1440x900: reload in the same session skips the intro
+PASS  1440x900 skylight: #hero-title contrast 12.16:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 skylight: [data-hero-ui] .type-label contrast 7.77:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 skylight: [data-hero-ui] .hero-sub contrast 11.94:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 skylight: [data-hero-ui] .hero-call contrast 12.35:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 bedroom: #hero-title contrast 10.18:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 bedroom: [data-hero-ui] .type-label contrast 6.12:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 bedroom: [data-hero-ui] .hero-sub contrast 9.71:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 bedroom: [data-hero-ui] .hero-call contrast 10.36:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 coffee mug: #hero-title contrast 11.57:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 coffee mug: [data-hero-ui] .type-label contrast 8.76:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 coffee mug: [data-hero-ui] .hero-sub contrast 12.73:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 coffee mug: [data-hero-ui] .hero-call contrast 12.95:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 living room: #hero-title contrast 9.81:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 living room: [data-hero-ui] .type-label contrast 6.72:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 living room: [data-hero-ui] .hero-sub contrast 10.69:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 living room: [data-hero-ui] .hero-call contrast 12.46:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 carafe: #hero-title contrast 10.31:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 carafe: [data-hero-ui] .type-label contrast 7.46:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 carafe: [data-hero-ui] .hero-sub contrast 11.53:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 carafe: [data-hero-ui] .hero-call contrast 11.76:1 (min 4.5:1, vs darkest 5% behind it)
+390x844 @700ms (actual 701): overlay=true locked=true header=0 video paused t=0.00
+PASS  390x844 @700ms: intro background at bottom centre is rgb(5,5,5) (target #050505 ±2)
+PASS  390x844: stacking poster < video < fade < overlay < text (z 1 / 10 / 20)
+PASS  390x844: fade and hero text at opacity 0 during the intro (0, 0)
+390x844 @1400ms (actual 1402): overlay=true locked=true header=0 video paused t=0.00
+PASS  390x844 @1400ms: intro background at bottom centre is rgb(5,5,5) (target #050505 ±2)
+PASS  390x844: logo inside the screen, 33.0px clear at the nearer side (min 24)
+390x844 @1900ms (actual 1901): overlay=true locked=true header=0 video paused t=0.00
+PASS  390x844: scroll locked during the intro
+PASS  390x844: header hidden during the intro
+PASS  390x844: video not playing before hand-off
+390x844 @2900ms (actual 2901): overlay=true locked=true header=0 video paused t=0.00
+390x844 @3470ms (actual 3472): overlay=true locked=false header=0 video playing t=0.04
+390x844 @3600ms (actual 3601): overlay=true locked=false header=0 video playing t=0.16
+390x844 @9000ms (actual 9001): overlay=false locked=false header=1 video playing t=5.58
+PASS  390x844: video playing at 9000ms (5.58s → 5.98s), hero-mobile-v1.mp4
+PASS  390x844: overlay unmounted, scroll restored, header shown
+PASS  390x844: hand-off at 3502ms (target 3500)
+PASS  390x844: no jump at hand-off (overlay poster vs video frame 0, top 30% mean abs diff 0.90/255)
+PASS  390x844: no console errors
+PASS  390x844: fade is the bottom 48.0% (want 48%), max diff above its line 0, mean diff in the bottom 20px 58.4
+PASS  390x844: nothing overflows horizontally (scrollWidth 390)
+PASS  390x844: headline 40.0px / line-height 1.00, 2 lines, not clipped
+PASS  390x844: copy starts at 66.8% of the hero (inside the bottom 42%: ≥ 58%)
+PASS  390x844: button full width (350px at x 20), 48px tall
+PASS  390x844: call link centred, 44px tall
+PASS  390x844: header is menu · centred wordmark · call icon, 44px targets (Open menu 44×44 · Skylight Pros San Diego home 177×36 · Call (619) 339-9850 44×44)
+PASS  390x844: reload in the same session skips the intro
+PASS  390x844 skylight: #hero-title contrast 10.27:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 skylight: [data-hero-ui] .type-label contrast 8.47:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 skylight: [data-hero-ui] .hero-sub contrast 13.25:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 skylight: [data-hero-ui] .hero-call contrast 12.71:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 bedroom: #hero-title contrast 11.60:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 bedroom: [data-hero-ui] .type-label contrast 7.87:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 bedroom: [data-hero-ui] .hero-sub contrast 11.48:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 bedroom: [data-hero-ui] .hero-call contrast 11.66:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 coffee mug: #hero-title contrast 10.07:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 coffee mug: [data-hero-ui] .type-label contrast 6.25:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 coffee mug: [data-hero-ui] .hero-sub contrast 11.60:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 coffee mug: [data-hero-ui] .hero-call contrast 11.31:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 living room: #hero-title contrast 10.69:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 living room: [data-hero-ui] .type-label contrast 7.55:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 living room: [data-hero-ui] .hero-sub contrast 13.49:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 living room: [data-hero-ui] .hero-call contrast 13.10:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 carafe: #hero-title contrast 11.87:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 carafe: [data-hero-ui] .type-label contrast 7.26:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 carafe: [data-hero-ui] .hero-sub contrast 11.58:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 carafe: [data-hero-ui] .hero-call contrast 11.13:1 (min 4.5:1, vs darkest 5% behind it)
+360x740 @700ms (actual 701): overlay=true locked=true header=0 video paused t=0.00
+PASS  360x740 @700ms: intro background at bottom centre is rgb(5,5,5) (target #050505 ±2)
+PASS  360x740: stacking poster < video < fade < overlay < text (z 1 / 10 / 20)
+PASS  360x740: fade and hero text at opacity 0 during the intro (0, 0)
+360x740 @1400ms (actual 1401): overlay=true locked=true header=0 video paused t=0.00
+PASS  360x740 @1400ms: intro background at bottom centre is rgb(5,5,5) (target #050505 ±2)
+PASS  360x740: logo inside the screen, 32.3px clear at the nearer side (min 24)
+360x740 @1900ms (actual 1902): overlay=true locked=true header=0 video paused t=0.00
+PASS  360x740: scroll locked during the intro
+PASS  360x740: header hidden during the intro
+PASS  360x740: video not playing before hand-off
+360x740 @2900ms (actual 2900): overlay=true locked=true header=0 video paused t=0.00
+360x740 @3470ms (actual 3471): overlay=true locked=false header=0 video playing t=0.03
+360x740 @3600ms (actual 3601): overlay=true locked=false header=0 video playing t=0.14
+360x740 @9000ms (actual 9002): overlay=false locked=false header=1 video playing t=5.57
+PASS  360x740: video playing at 9000ms (5.57s → 5.97s), hero-mobile-v1.mp4
+PASS  360x740: overlay unmounted, scroll restored, header shown
+PASS  360x740: hand-off at 3502ms (target 3500)
+PASS  360x740: no jump at hand-off (overlay poster vs video frame 0, top 30% mean abs diff 0.92/255)
+PASS  360x740: no console errors
+PASS  360x740: fade is the bottom 48.0% (want 48%), max diff above its line 0, mean diff in the bottom 20px 57.9
+PASS  360x740: nothing overflows horizontally (scrollWidth 360)
+PASS  360x740: headline 36.9px / line-height 1.00, 2 lines, not clipped
+PASS  360x740: copy starts at 62.9% of the hero (inside the bottom 42%: ≥ 58%)
+PASS  360x740: button full width (320px at x 20), 48px tall
+PASS  360x740: call link centred, 44px tall
+PASS  360x740: header is menu · centred wordmark · call icon, 44px targets (Open menu 44×44 · Skylight Pros San Diego home 176×36 · Call (619) 339-9850 44×44)
+PASS  360x740: reload in the same session skips the intro
+PASS  360x740 skylight: #hero-title contrast 10.55:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 skylight: [data-hero-ui] .type-label contrast 8.01:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 skylight: [data-hero-ui] .hero-sub contrast 13.22:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 skylight: [data-hero-ui] .hero-call contrast 12.70:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 bedroom: #hero-title contrast 11.66:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 bedroom: [data-hero-ui] .type-label contrast 9.30:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 bedroom: [data-hero-ui] .hero-sub contrast 11.36:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 bedroom: [data-hero-ui] .hero-call contrast 11.54:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 coffee mug: #hero-title contrast 9.47:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 coffee mug: [data-hero-ui] .type-label contrast 7.64:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 coffee mug: [data-hero-ui] .hero-sub contrast 11.44:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 coffee mug: [data-hero-ui] .hero-call contrast 11.11:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 living room: #hero-title contrast 10.84:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 living room: [data-hero-ui] .type-label contrast 7.15:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 living room: [data-hero-ui] .hero-sub contrast 13.15:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 living room: [data-hero-ui] .hero-call contrast 13.13:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 carafe: #hero-title contrast 11.72:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 carafe: [data-hero-ui] .type-label contrast 7.30:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 carafe: [data-hero-ui] .hero-sub contrast 12.48:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 carafe: [data-hero-ui] .hero-call contrast 11.09:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  reduced motion: no intro, UI shown, poster set, video not autoplaying
+PASS  inner-page landing: Home renders the video and UI at once
+
+worst contrast per element (text vs the darkest 5% behind it, over all five shots):
+  1440x900 #hero-title: 9.81:1 (living room)
+  1440x900 .type-label: 6.12:1 (bedroom)
+  1440x900 .hero-sub: 9.71:1 (bedroom)
+  1440x900 .hero-call: 10.36:1 (bedroom)
+  390x844 #hero-title: 10.07:1 (coffee mug)
+  390x844 .type-label: 6.25:1 (coffee mug)
+  390x844 .hero-sub: 11.48:1 (bedroom)
+  390x844 .hero-call: 11.13:1 (carafe)
+  360x740 #hero-title: 9.47:1 (coffee mug)
+  360x740 .type-label: 7.15:1 (living room)
+  360x740 .hero-sub: 11.36:1 (bedroom)
+  360x740 .hero-call: 11.09:1 (carafe)
+
+ALL PASS

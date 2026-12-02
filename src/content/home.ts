@@ -1,19 +1,6 @@
 import { site } from './site';
 
-export const hero = {
-  // "SINCE [YEARS TBD]" is dropped until years are confirmed (open question 1)
-  label: site.yearsInBusiness ? `SAN DIEGO COUNTY · ${site.yearsInBusiness}+ YEARS` : 'SAN DIEGO COUNTY',
-  headline: ['Bringing Light', 'Into Every Space'],
-  subline: 'Custom skylight design, installation and repair. Planned, built and finished by our own team.',
-  posterSrc: '/images/01-hero-video-poster',
-  posterImage: '01-hero-video-poster',
-  // Pass 4: phone crop (whole opening in the upper half, fading to ink)
-  posterPortrait: '01-hero-poster-portrait',
-  // Hero footage (skylightHero.mp4). The still stays as the first paint / LCP and as the fallback
-  // for reduced motion and Save-Data; the video fades in over it once it is playing.
-  videoSrc: '/videos/hero.mp4' as string | undefined,
-  alt: 'Looking up through a deep plaster light well to a timber-framed skylight, palm fronds against a pale sky',
-};
+// The home hero's copy lives in content/site.ts (homeHero).
 
 export const intro = {
   label: 'OUR APPROACH',

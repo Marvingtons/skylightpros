@@ -5,8 +5,8 @@ export const SESSION_KEY = 'sp-preloaded';
 export const PRELOADING_CLASS = 'sp-preloading';
 
 /**
- * Runs in <head> before first paint. The preloader plays once per session, and only when the
- * session starts on Home (an inner-page landing marks the session as seen).
- * Reduced motion still gets the short fade version, so it is armed for everyone.
+ * Runs in <head> before first paint. The Home intro (components/home/HeroIntro) plays once per
+ * session, and only when the session starts on Home (an inner-page landing marks the session as
+ * seen). Reduced motion never arms it: the poster and hero UI show at once.
  */
-export const preloaderHeadScript = `try{var s=sessionStorage;if(location.pathname!=='/'){s.setItem('${SESSION_KEY}','1')}else if(!s.getItem('${SESSION_KEY}')){document.documentElement.classList.add('${PRELOADING_CLASS}')}}catch(e){}`;
+export const preloaderHeadScript = `try{var s=sessionStorage;if(location.pathname!=='/'){s.setItem('${SESSION_KEY}','1')}else if(!s.getItem('${SESSION_KEY}')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('${PRELOADING_CLASS}')}}catch(e){}`;

@@ -10,7 +10,8 @@ import { isDarkHeroPath, useUI } from './UIContext';
 
 /**
  * Pass 4. `1fr auto 1fr` grid so the logo is truly centred whatever the side widths:
- * links left · serif logo centre · phone + outline quote button right. Mobile: logo left, MENU right.
+ * links left · serif logo centre · phone + outline quote button right.
+ * Mobile: menu button left · wordmark centre · call icon button right (44px targets, no text nav).
  * Transparent (88px) at the top; past 80px it eases to 68px of ink glass. Hides on scroll down,
  * shows on scroll up, both eased (see globals.css → .site-header).
  */
@@ -57,7 +58,19 @@ export function Header() {
         data-hidden={hidden && !menuOpen}
         className={'site-header fixed inset-x-0 top-0 z-50 ' + (inkText ? 'text-ink' : 'text-cream')}
       >
-        <div className="site-header-row grid grid-cols-[1fr_auto] items-center px-gutter md:grid-cols-[1fr_auto_1fr]">
+        <div className="site-header-row grid grid-cols-[1fr_auto_1fr] items-center px-gutter">
+          <button
+            type="button"
+            className="nav-link -ml-2.5 flex h-11 w-11 items-center justify-center justify-self-start md:hidden"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen(true)}
+          >
+            <svg aria-hidden="true" width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.4">
+              <path d="M0 1h22M0 9h22" />
+            </svg>
+          </button>
           <nav aria-label="Main" className="hidden md:block">
             <ul className="flex gap-u-32">
               {nav.map((item) => {
@@ -73,7 +86,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <Link href="/" className="justify-self-start transition-opacity duration-500 hover:opacity-80 md:justify-self-center" aria-label={site.name + ' San Diego home'}>
+          <Link href="/" className="justify-self-center transition-opacity duration-500 hover:opacity-80" aria-label={site.name + ' San Diego home'}>
             <Logo />
           </Link>
 
@@ -82,15 +95,15 @@ export function Header() {
               {site.phone.display}
             </a>
             <Button href={cta.quoteShort.href} label={cta.quoteShort.label} tone={inkText ? 'dark' : 'light'} size="nav" className="!hidden md:!inline-flex" />
-            <button
-              type="button"
-              className="nav-link link-draw type-nav pt-1.5 md:hidden"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              onClick={() => setMenuOpen(true)}
+            <a
+              href={site.phone.href}
+              className="nav-link -mr-2.5 flex h-11 w-11 items-center justify-center md:hidden"
+              aria-label={'Call ' + site.phone.display}
             >
-              Menu
-            </button>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />
+              </svg>
+            </a>
           </div>
         </div>
       </header>

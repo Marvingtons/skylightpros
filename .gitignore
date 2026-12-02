@@ -25,3 +25,8 @@ reference/raw/*.js
 .next-preloader/
 public/images/overlays/*.png
 .vercel
+
+# intro + hero video sources and encodes (never committed; videos are served from R2)
+_source/
+media-upload/
+public/video/

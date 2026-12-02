@@ -12,4 +12,5 @@ export function UIProvider({ children }: { children: React.ReactNode }) {
 export const useUI = () => useContext(Ctx);
 
 /** Pages whose first section is dark (header text starts cream). */
-export const isDarkHeroPath = (path: string) => path === '/' || /^\/projects\/[^/]+$/.test(path);
+// Home's hero footage is pale plaster, so its header uses ink text
+export const isDarkHeroPath = (path: string) => /^\/projects\/[^/]+$/.test(path);

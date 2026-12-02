@@ -1,15 +1,14 @@
 import type { Metadata } from 'next';
 import { ClosingCTA } from '@/components/home/ClosingCTA';
 import { FeaturedProjects } from '@/components/home/FeaturedProjects';
-import { Hero } from '@/components/home/Hero';
+import { HeroIntro } from '@/components/home/HeroIntro';
 import { Intro } from '@/components/home/Intro';
 import { Process } from '@/components/home/Process';
 import { SunSection } from '@/components/home/SunSection';
 import { Testimonials } from '@/components/home/Testimonials';
 import { TrustStrip } from '@/components/home/TrustStrip';
-import { PreloadImage } from '@/components/media/PreloadImage';
+import { HeroMediaHints } from '@/components/home/HeroMediaHints';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { hero } from '@/content/home';
 import { localBusinessJsonLd, pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -24,10 +23,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <PreloadImage name={hero.posterImage} mobileName={hero.posterPortrait} />
+      <HeroMediaHints />
       <JsonLd data={localBusinessJsonLd()} />
       <main id="main">
-        <Hero />
+        <HeroIntro />
         <Intro />
         <TrustStrip />
         <FeaturedProjects />

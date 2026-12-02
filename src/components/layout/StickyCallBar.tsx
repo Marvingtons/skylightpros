@@ -29,7 +29,7 @@ export function StickyCallBar() {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px border-t border-cream-30 bg-cream-30 pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-lux md:hidden ${
+      data-sticky-call className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-px border-t border-cream-30 bg-cream-30 pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-lux md:hidden ${
         show ? 'translate-y-0' : 'translate-y-full'
       }`}
       aria-hidden={!show}
