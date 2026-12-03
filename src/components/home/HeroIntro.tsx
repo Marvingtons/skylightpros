@@ -28,7 +28,7 @@ import { LOGO_BOX, LogoFull, LogoLines, LogoMascot, LogoWordPros, LogoWordSkylig
 
 const W = 1926;
 const H = 1076;
-const VIEWBOX = { desktop: `0 0 ${W} ${H}`, mobile: '660.5 0 605 1076' } as const;
+const VIEWBOX = { desktop: `0 0 ${W} ${H}`, mobile: '660 0 604 1076' } as const;
 const FRAME = { x0: 546, y0: 293, x1: 1388, y1: 793 };
 const GLASS = { x0: 600, y0: 338, x1: 1338, y1: 742 };
 /**
@@ -467,7 +467,7 @@ export function HeroIntro() {
           <rect x="-1" y="-1" width={W + 2} height={H + 2} fill="#050505" />
           <g mask="url(#hi-lit)">
             {isMobile ? (
-              <image href={media.poster} x="660.5" y="0" width="605" height={H} preserveAspectRatio="none" />
+              <image href={media.poster} x="660" y="0" width="604" height={H} preserveAspectRatio="none" />
             ) : (
               <image href={media.poster} x="0" y="0" width={W} height={H} preserveAspectRatio="none" />
             )}

@@ -1,33 +1,4 @@
 
-== 360×740
-PASS  360×740 each logo piece lands on its header piece: worst edge 0.00px mascot 0.00, skylight 0.00, pros 0.00
-PASS  360×740 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
-PASS  360×740 after landing: flyers gone, the header's logo pieces showing ({"flyer":false,"pending":false,"pieces":["visible:1","visible:1","visible:1"]})
-PASS  360×740 intro: no page errors 
-PASS  360×740 spread: no frame with black left/right only (0) — 2450:-Y 2500:-Y 2550:-Y 2600:-Y 2650:-Y 2700:-Y 2750:-Y 2800:-Y 2850:-Y 2900:-Y 2950:-Y 3000:-Y 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
-INFO  360×740 spread: 12 frame(s) with black top/bottom only: the portrait crop's lit glass already spans the screen width before the spread
-PASS  360×740 hero loads the mobile video, poster and first-paint image (hero-mobile-v1.mp4, hero-poster-mobile.jpg, hero-poster-mobile.jpg)
-PASS  360×740 hero is the full small viewport (740 / 740)
-PASS  360×740 hero text inside the bottom 44% (top at 56.4%)
-PASS  360×740 hero: full-width button (320px), call link centred
-PASS  360×740 header lockup: mascot 40px (want 40), cap height 14px (want 14), 12.0px after the mascot, 6.8px (0.35em) between the words
-PASS  360×740 header lockup: shared baseline (Δ0.01), lettering centred on the mascot (Δ-0.09), centred on the page (180.0), links home as "Skylight Pros, home"
-PASS  360×740 header row 68px: 14px above and below the mascot (top 14.0)
-PASS  360×740 the rest of the header stays centred on the row (2 items) 
-PASS  360×740 footer lockup: mascot 64px, cap 22px, "SKYLIGHT" in rgb(244, 238, 226)
-PASS  360×740 header: menu left, lockup centred, call right
-PASS  360×740 header buttons ≥ 44px (44,44 / 44,44)
-PASS  360×740 no horizontal overflow (scrollWidth 360 ≤ 360)
-PASS  360×740 no text under 12px (85 elements) 
-PASS  360×740 body text ≥ 16px, line-height 1.55, ≤ ~62ch (14 blocks) 
-PASS  360×740 tap targets ≥ 44px (28) 
-PASS  360×740 contrast ≥ 4.5:1 for body text and credentials (13 checked, credentials worst 8.51:1) 
-PASS  360×740 menu: full-screen true, scroll locked true, focus inside true
-PASS  360×740 menu: large links (34.82px), phone true, quote button true, 0 targets under 44px
-PASS  360×740 menu: focus stays inside over 14 Tab / Shift+Tab presses
-PASS  360×740 menu: Escape closes and unlocks scroll
-PASS  360×740 menu: the Close button closes it
-
 == 390×844
 PASS  390×844 each logo piece lands on its header piece: worst edge 0.00px mascot 0.00, skylight 0.00, pros 0.00
 PASS  390×844 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
@@ -59,72 +30,12 @@ PASS  390×844 menu: the Close button closes it
 PASS  390×844 reduced motion: no flight, header logo shown ({"flyer":false,"pieces":["visible","visible","visible"],"op":"1"})
 PASS  390×844 repeat visit: no flight, header logo shown ({"flyer":false,"pieces":["visible","visible","visible"],"op":"1"})
 
-== 430×932
-PASS  430×932 each logo piece lands on its header piece: worst edge 0.00px mascot 0.00, skylight 0.00, pros 0.00
-PASS  430×932 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
-PASS  430×932 after landing: flyers gone, the header's logo pieces showing ({"flyer":false,"pending":false,"pieces":["visible:1","visible:1","visible:1"]})
-PASS  430×932 intro: no page errors 
-PASS  430×932 spread: no frame with black left/right only (0) — 2450:-Y 2500:-Y 2550:-Y 2600:-Y 2650:-Y 2700:-Y 2750:-Y 2800:-Y 2850:-Y 2900:-Y 2950:-Y 3000:-Y 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
-INFO  430×932 spread: 12 frame(s) with black top/bottom only: the portrait crop's lit glass already spans the screen width before the spread
-PASS  430×932 hero loads the mobile video, poster and first-paint image (hero-mobile-v1.mp4, hero-poster-mobile.jpg, hero-poster-mobile.jpg)
-PASS  430×932 hero is the full small viewport (932 / 932)
-PASS  430×932 hero text inside the bottom 44% (top at 67.1%)
-PASS  430×932 hero: full-width button (390px), call link centred
-PASS  430×932 header lockup: mascot 40px (want 40), cap height 14px (want 14), 12.0px after the mascot, 6.8px (0.35em) between the words
-PASS  430×932 header lockup: shared baseline (Δ0.01), lettering centred on the mascot (Δ-0.09), centred on the page (215.0), links home as "Skylight Pros, home"
-PASS  430×932 header row 68px: 14px above and below the mascot (top 14.0)
-PASS  430×932 the rest of the header stays centred on the row (2 items) 
-PASS  430×932 footer lockup: mascot 64px, cap 22px, "SKYLIGHT" in rgb(244, 238, 226)
-PASS  430×932 header: menu left, lockup centred, call right
-PASS  430×932 header buttons ≥ 44px (44,44 / 44,44)
-PASS  430×932 no horizontal overflow (scrollWidth 430 ≤ 430)
-PASS  430×932 no text under 12px (83 elements) 
-PASS  430×932 body text ≥ 16px, line-height 1.55, ≤ ~62ch (14 blocks) 
-PASS  430×932 tap targets ≥ 44px (28) 
-PASS  430×932 contrast ≥ 4.5:1 for body text and credentials (13 checked, credentials worst 8.51:1) 
-PASS  430×932 menu: full-screen true, scroll locked true, focus inside true
-PASS  430×932 menu: large links (35.6867px), phone true, quote button true, 0 targets under 44px
-PASS  430×932 menu: focus stays inside over 14 Tab / Shift+Tab presses
-PASS  430×932 menu: Escape closes and unlocks scroll
-PASS  430×932 menu: the Close button closes it
-
-== 768×1024
-PASS  768×1024 each logo piece lands on its header piece: worst edge 0.00px mascot 0.00, skylight 0.00, pros 0.00
-PASS  768×1024 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
-PASS  768×1024 after landing: flyers gone, the header's logo pieces showing ({"flyer":false,"pending":false,"pieces":["visible:1","visible:1","visible:1"]})
-PASS  768×1024 intro: no page errors 
-PASS  768×1024 spread: no frame with black left/right only (0) — 2450:-Y 2500:-Y 2550:-Y 2600:-Y 2650:-Y 2700:-Y 2750:-Y 2800:-Y 2850:-- 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
-INFO  768×1024 spread: 8 frame(s) with black top/bottom only: the portrait crop's lit glass already spans the screen width before the spread
-PASS  768×1024 hero loads the mobile video, poster and first-paint image (hero-mobile-v1.mp4, hero-poster-mobile.jpg, hero-poster-mobile.jpg)
-PASS  768×1024 hero is the full small viewport (1024 / 1024)
-PASS  768×1024 hero text inside the bottom 44% (top at 71.1%)
-PASS  768×1024 hero: full-width button (728px), call link centred
-PASS  768×1024 header lockup: mascot 52px (want 52), cap height 18px (want 18), 12.0px after the mascot, 8.8px (0.35em) between the words
-PASS  768×1024 header lockup: shared baseline (Δ0.01), lettering centred on the mascot (Δ-0.10), centred on the page (384.0), links home as "Skylight Pros, home"
-PASS  768×1024 header row 80px: 14px above and below the mascot (top 14.0)
-PASS  768×1024 the rest of the header stays centred on the row (2 items) 
-PASS  768×1024 footer lockup: mascot 64px, cap 22px, "SKYLIGHT" in rgb(244, 238, 226)
-PASS  768×1024 header: menu left, lockup centred, call right
-PASS  768×1024 header buttons ≥ 44px (44,44 / 44,44)
-PASS  768×1024 no horizontal overflow (scrollWidth 768 ≤ 768)
-PASS  768×1024 no text under 12px (76 elements) 
-PASS  768×1024 body text ≥ 17px, line-height 1.55, ≤ ~62ch (10 blocks) 
-PASS  768×1024 tap targets ≥ 44px (28) 
-PASS  768×1024 contrast ≥ 4.5:1 for body text and credentials (9 checked, credentials worst 8.51:1) 
-PASS  768×1024 credentials row: 13px, even cells (width spread 0.0px)
-PASS  768×1024 two-column text ≥ 300px wide, body lines ≥ 38 characters 
-PASS  768×1024 menu: full-screen true, scroll locked true, focus inside true
-PASS  768×1024 menu: large links (43.0179px), phone true, quote button true, 0 targets under 44px
-PASS  768×1024 menu: focus stays inside over 14 Tab / Shift+Tab presses
-PASS  768×1024 menu: Escape closes and unlocks scroll
-PASS  768×1024 menu: the Close button closes it
-
 == 1440×900
 PASS  1440×900 each logo piece lands on its header piece: worst edge 0.00px mascot 0.00, skylight 0.00, pros 0.00
 PASS  1440×900 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
 PASS  1440×900 after landing: flyers gone, the header's logo pieces showing ({"flyer":false,"pending":false,"pieces":["visible:1","visible:1","visible:1"]})
 PASS  1440×900 intro: no page errors 
-PASS  1440×900 spread: no frame with black left/right only (0) — 2450:XY 2500:XY 2550:XY 2600:XY 2650:XY 2700:XY 2750:XY 2800:XY 2850:-- 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
+PASS  1440×900 spread: no frame with black left/right only (0) — 2450:XY 2500:XY 2550:XY 2600:XY 2650:XY 2700:XY 2750:XY 2800:XY 2850:XY 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
 PASS  1440×900 spread: no frame with black top/bottom only (0)
 PASS  1440×900 hero loads the desktop video, poster and first-paint image (hero-desktop-v1.mp4, hero-poster-desktop.jpg, hero-poster-desktop.jpg)
 PASS  1440×900 header lockup: mascot 52px (want 52), cap height 18px (want 18), 12.0px after the mascot, 8.8px (0.35em) between the words
@@ -139,41 +50,11 @@ PASS  1440×900 contrast ≥ 4.5:1 for body text and credentials (9 checked, cre
 PASS  1440×900 credentials row: 13px, even cells (width spread 0.0px)
 PASS  1440×900 reduced motion: no flight, header logo shown ({"flyer":false,"pieces":["visible","visible","visible"],"op":"1"})
 PASS  1440×900 repeat visit: no flight, header logo shown ({"flyer":false,"pieces":["visible","visible","visible"],"op":"1"})
-
-== 1920×1080
-PASS  1920×1080 each logo piece lands on its header piece: worst edge 0.00px mascot 0.00, skylight 0.00, pros 0.00
-PASS  1920×1080 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
-PASS  1920×1080 after landing: flyers gone, the header's logo pieces showing ({"flyer":false,"pending":false,"pieces":["visible:1","visible:1","visible:1"]})
-PASS  1920×1080 intro: no page errors 
-PASS  1920×1080 spread: no frame with black left/right only (0) — 2450:XY 2500:XY 2550:XY 2600:XY 2650:XY 2700:XY 2750:-- 2800:-- 2850:-- 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
-PASS  1920×1080 spread: no frame with black top/bottom only (0)
-PASS  1920×1080 hero loads the desktop video, poster and first-paint image (hero-desktop-v1.mp4, hero-poster-desktop.jpg, hero-poster-desktop.jpg)
-PASS  1920×1080 header lockup: mascot 52px (want 52), cap height 18px (want 18), 12.0px after the mascot, 8.8px (0.35em) between the words
-PASS  1920×1080 header lockup: shared baseline (Δ0.01), lettering centred on the mascot (Δ-0.10), centred on the page (960.0), links home as "Skylight Pros, home"
-PASS  1920×1080 header row 80px: 14px above and below the mascot (top 14.0)
-PASS  1920×1080 the rest of the header stays centred on the row (6 items) 
-PASS  1920×1080 footer lockup: mascot 64px, cap 22px, "SKYLIGHT" in rgb(244, 238, 226)
-PASS  1920×1080 no horizontal overflow (scrollWidth 1920 ≤ 1920)
-PASS  1920×1080 no text under 12px (77 elements) 
-PASS  1920×1080 body text ≥ 17px, line-height 1.55, ≤ ~62ch (10 blocks) 
-PASS  1920×1080 contrast ≥ 4.5:1 for body text and credentials (9 checked, credentials worst 8.51:1) 
-PASS  1920×1080 credentials row: 13px, even cells (width spread 0.0px)
 PASS  340×700 header: mascot only under 360px ({"words":"none","mascot":40,"overflow":true})
 
 ALL PASSED
 
 saved:
-  qa/final/intro/360x740-0700ms.png
-  qa/final/intro/360x740-1900ms.png
-  qa/final/intro/360x740-2950ms.png
-  qa/final/intro/360x740-3200ms.png
-  qa/final/intro/360x740-3400ms.png
-  qa/final/intro/360x740-3600ms.png
-  qa/final/intro/360x740-3900ms.png
-  qa/final/intro/360x740-9000ms.png
-  qa/final/spread/360x740/ (22 frames)
-  qa/final/360x740-full.png
-  qa/final/360x740-menu.png
   qa/final/intro/390x844-0700ms.png
   qa/final/intro/390x844-1900ms.png
   qa/final/intro/390x844-2950ms.png
@@ -185,28 +66,6 @@ saved:
   qa/final/spread/390x844/ (22 frames)
   qa/final/390x844-full.png
   qa/final/390x844-menu.png
-  qa/final/intro/430x932-0700ms.png
-  qa/final/intro/430x932-1900ms.png
-  qa/final/intro/430x932-2950ms.png
-  qa/final/intro/430x932-3200ms.png
-  qa/final/intro/430x932-3400ms.png
-  qa/final/intro/430x932-3600ms.png
-  qa/final/intro/430x932-3900ms.png
-  qa/final/intro/430x932-9000ms.png
-  qa/final/spread/430x932/ (22 frames)
-  qa/final/430x932-full.png
-  qa/final/430x932-menu.png
-  qa/final/intro/768x1024-0700ms.png
-  qa/final/intro/768x1024-1900ms.png
-  qa/final/intro/768x1024-2950ms.png
-  qa/final/intro/768x1024-3200ms.png
-  qa/final/intro/768x1024-3400ms.png
-  qa/final/intro/768x1024-3600ms.png
-  qa/final/intro/768x1024-3900ms.png
-  qa/final/intro/768x1024-9000ms.png
-  qa/final/spread/768x1024/ (22 frames)
-  qa/final/768x1024-full.png
-  qa/final/768x1024-menu.png
   qa/final/intro/1440x900-0700ms.png
   qa/final/intro/1440x900-1900ms.png
   qa/final/intro/1440x900-2950ms.png
@@ -217,13 +76,3 @@ saved:
   qa/final/intro/1440x900-9000ms.png
   qa/final/spread/1440x900/ (22 frames)
   qa/final/1440x900-full.png
-  qa/final/intro/1920x1080-0700ms.png
-  qa/final/intro/1920x1080-1900ms.png
-  qa/final/intro/1920x1080-2950ms.png
-  qa/final/intro/1920x1080-3200ms.png
-  qa/final/intro/1920x1080-3400ms.png
-  qa/final/intro/1920x1080-3600ms.png
-  qa/final/intro/1920x1080-3900ms.png
-  qa/final/intro/1920x1080-9000ms.png
-  qa/final/spread/1920x1080/ (22 frames)
-  qa/final/1920x1080-full.png

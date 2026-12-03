@@ -1,5 +1,6 @@
 // Hero video files live on the media host (Cloudflare R2). NEXT_PUBLIC_MEDIA_BASE is inlined at
-// build time; unset, it falls back to /video/ (files copied into public/video/ for local dev).
+// build time and is set in the committed .env.production (and .env.local for local runs). Unset, it
+// falls back to /video/ on this site (put the MP4s in public/video/, which is gitignored).
 const raw = process.env.NEXT_PUBLIC_MEDIA_BASE?.trim();
 export const MEDIA_BASE = (raw || '/video').replace(/\/+$/, '') + '/';
 

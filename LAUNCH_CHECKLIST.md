@@ -5,6 +5,9 @@ browser console lists the live ones on load (`src/content/placeholders.ts`).
 
 ## Must fix before launch
 
+- [ ] **Hero video host is the bucket's r2.dev URL.** r2.dev is rate-limited and not meant for production.
+      Add a custom domain to the R2 bucket (e.g. `media.skylightpros.com`), then change
+      `NEXT_PUBLIC_MEDIA_BASE` to it in `.env.production` (and `.env.local`) and redeploy.
 - [ ] **Project photos and projects.** The three projects are placeholders on AI-generated images, shown as
       "Inspiration" (room type + one general line, no links, no detail pages). Replace with real jobs
       (`isPlaceholder: false`, plus location, spec, story, gallery).
@@ -33,7 +36,8 @@ browser console lists the live ones on load (`src/content/placeholders.ts`).
 - [ ] **Response time promise** on the contact page (neutral wording until confirmed).
       `src/content/contact.ts:10`
 - [ ] **Hero video and posters.** Source not recorded; confirm the footage may be used.
-      `src/lib/media.ts`, `public/video/`, `public/images/hero-poster-*.jpg`, `_source/Skylight_Pros_San_Diego.mp4`
+      `src/lib/media.ts`, R2 bucket (`hero-desktop-v1.mp4`, `hero-mobile-v1.mp4`), `public/images/hero-poster-*.jpg`,
+      `_source/Skylight_Pros_San_Diego.mp4`
 
 ## Nice to have
 

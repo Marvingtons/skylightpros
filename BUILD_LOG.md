@@ -372,10 +372,10 @@ All **PASS**, 0 failures:
 
 ### Follow-up: preloader removed, Vercel deploy
 - The preloader is gone at the client's request. That covers `Preloader`, `PreloaderContext`, the session key, the before-paint skip script, its CSS and `scripts/qa-preloader.mjs`. The hero's scale-in, its fade and the `immediate` headline reveals now start on mount.
-- Deployed to Vercel with the CLI (project `skylight`, team `bhchins-projects`). `.vercelignore` keeps the raw assets, QA output and references out of the upload. The untracked `public/videos/shadow-olive.mp4` (4.4 MB source) is uploaded with the deploy until a compressed encode replaces it. The quote form has no `RESEND_API_KEY` / `QUOTE_TO_EMAIL` set on Vercel, so submissions are only logged.
+- *(Superseded: the site now deploys to Cloudflare Workers through Workers Builds; see "Cloudflare Workers + hero video on R2" below.)* Deployed to Vercel with the CLI (project `skylight`, team `bhchins-projects`). `.vercelignore` keeps the raw assets, QA output and references out of the upload. The untracked `public/videos/shadow-olive.mp4` (4.4 MB source) is uploaded with the deploy until a compressed encode replaces it. The quote form has no `RESEND_API_KEY` / `QUOTE_TO_EMAIL` set on Vercel, so submissions are only logged.
 
 ### Follow-up: hero video
-- `skylightHero.mp4` (1926×1076, 22.8s, 12 MB) is the hero, served from `public/videos/hero.mp4`. Like the shadow video it is untracked and uploaded by CLI deploys; it should be re-encoded (target ≤ 4 MB) before it goes into git.
+- *(Superseded: the hero videos are served from the R2 bucket; nothing is uploaded by hand. See "Cloudflare Workers + hero video on R2" below.)* `skylightHero.mp4` (1926×1076, 22.8s, 12 MB) is the hero, served from `public/videos/hero.mp4`. Like the shadow video it is untracked and uploaded by CLI deploys; it should be re-encoded (target ≤ 4 MB) before it goes into git.
 - The new still `01-hero-video-poster` is the video's first frame, extracted in Chrome and run through the image pipeline. It stays in the server HTML as the priority image (LCP), and the `<video>` mounts after hydration and fades in once playing, so the hand-off is seamless. Reduced motion, Save-Data and a missing file all keep the still.
 
 ### Follow-up: hero → Intro hand-off (Lenval-style)
@@ -527,3 +527,11 @@ Spec: `polish-pass-4.md` (overrides pass 3's button guidance). Reviewed at 1440�
   - Cause: creating a ScrollTrigger refreshes the not-yet-measured triggers before it in one loop. The site used `once: true` on its reveals, so those already past their start (scroll restored mid-page) fired and removed themselves inside that loop. Two removals in one pass and the loop reads `undefined`. The throw lands in whichever component is creating a trigger, and React drops the tree.
   - Fix: every `once: true` (RevealText, RevealImage, SplitHeadline, InlineLabelParagraph, Testimonials, useReveals) is now `toggleActions: 'play none none none'`. Visually the same (plays once, forward), but the trigger stays registered. The rule is documented in `lib/gsap.ts`.
   - Checked: reload partway down (35 / 60 / 85% of the page) at 375, 390, 768 and 1440 gives 0 errors in all 12 (was 9 errors at 375). Every reveal on all 6 pages still ends visible after a full scroll at 1440 and 390.
+
+### Cloudflare Workers + hero video on R2
+- Deploys run on Cloudflare Workers Builds (OpenNext adapter, `wrangler.jsonc`); `.vercelignore` and the Vercel CLI flow are gone.
+- The hero videos (`hero-desktop-v1.mp4` 1600×894, `hero-mobile-v1.mp4` 720×1280) live at the root of the R2 bucket. `NEXT_PUBLIC_MEDIA_BASE` is committed in `.env.production`, so the build needs no dashboard step and no files are uploaded with deploys. `media-upload/` and `public/video/` are retired (left in `.gitignore` so stray copies never get committed); with the variable unset the code still falls back to `/video/` on the site.
+- Posters stay on the site (`public/images/hero-poster-*.jpg`) and are each video's frame 0 (BT.709 decode, JPEG q85, mean difference under 1/255 per channel).
+- The mobile video is cropped from the source at x=660, width 604, so the intro SVG's portrait viewBox is `660 0 604 1076`.
+- Still untracked: the Intro section's `public/videos/shadow-olive.mp4` (see above). It is not on R2 either, so desktop Home requests it and gets a 404 (the still image shows).
+

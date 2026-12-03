@@ -6,7 +6,8 @@
 //  - no cream-fade pixels above the 38% line (≥1024px) / 56% line (below)
 //  - phones: logo inside the screen with ≥24px clear each side, copy inside the bottom 44%, 44px
 //    targets, two-line headline, nothing overflowing horizontally
-//  - hand-off: top 40% of the frame (no UI there) compared just before and after the overlay leaves
+//  - hand-off: top 30% of the frame (no UI there) compared just before and after the overlay leaves,
+//    minus the boxes of the logo pieces still flying to the header
 //  - video still playing at 9000 ms; scroll locked during the intro; header hidden until hand-off
 //  - readability: headline, eyebrow, subline and call link contrast against the darkest 5% of the
 //    pixels behind the words (their text extent, not the block box), on every shot of the video
@@ -43,10 +44,20 @@ const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-po
 async function region(buf, w, h, top, height) {
   return sharp(buf).resize(w, h).extract({ left: 0, top, width: w, height }).greyscale().raw().toBuffer();
 }
-const meanDiff = (a, b) => {
+const meanDiff = (a, b, w = 0, skip = []) => {
+  // skip: screen rects (the logo still in flight to the header) left out of the comparison
   let d = 0;
-  for (let i = 0; i < a.length; i++) d += Math.abs(a[i] - b[i]);
-  return d / a.length;
+  let n = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (skip.length) {
+      const x = i % w;
+      const y = Math.floor(i / w);
+      if (skip.some((r) => x >= r.x0 && x < r.x1 && y >= r.y0 && y < r.y1)) continue;
+    }
+    d += Math.abs(a[i] - b[i]);
+    n++;
+  }
+  return d / Math.max(n, 1);
 };
 
 for (const [w, h] of SIZES) {
@@ -56,6 +67,8 @@ for (const [w, h] of SIZES) {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('response', (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
+  const videoHits = []; // every hero MP4 response: [status, url]
+  page.on('response', (r) => /\/hero-(desktop|mobile)-v\d+\.mp4/.test(r.url()) && videoHits.push([r.status(), r.url()]));
   // t0 = the moment the intro starts drawing (data-playing is set right before the first animate)
   // the intro stamps its own clock: data-playing = performance.now() at t = 0, data-handoff likewise
   await page.addInitScript(() => {
@@ -92,6 +105,7 @@ for (const [w, h] of SIZES) {
 
   const shots = {};
   let pre = null;
+  let flying = [];
   const phone = w < 768;
   for (const t of [700, 1400, 1900, 2900, 3470, 3600, 9000]) {
     const actual = await at(t);
@@ -131,8 +145,22 @@ for (const [w, h] of SIZES) {
       const s2 = await state();
       check(!s.paused && s2.time > s.time, `${w}x${h}: video playing at 9000ms (${s.time.toFixed(2)}s → ${s2.time.toFixed(2)}s), ${s.src.split('/').pop()}`);
       check(!s.overlay && !s.locked && s.header === 1, `${w}x${h}: overlay unmounted, scroll restored, header shown`);
+      // media host: pass EXPECT_MEDIA=<NEXT_PUBLIC_MEDIA_BASE> to require the video to come from it
+      const want = process.env.EXPECT_MEDIA?.replace(/\/+$/, '');
+      const okHits = videoHits.length > 0 && videoHits.every(([st, u]) => (st === 200 || st === 206) && (!want || u.startsWith(want + '/')) && !/[^:]\/\//.test(u));
+      check(okHits, `${w}x${h}: video requests ${[...new Set(videoHits.map(([st, u]) => st + ' ' + u))].join(', ') || 'none'}`);
     }
-    if (t === 3470) pre = buf;
+    if (t === 3470) {
+      pre = buf;
+      // the logo pieces fly to the header across the hand-off (on phones through the top 30%):
+      // their boxes, padded, are not part of the poster-vs-frame comparison
+      flying = await page.evaluate(() =>
+        [...document.querySelectorAll('[data-flyer-piece], svg[data-playing] [data-logofull]')].map((e) => {
+          const r = e.getBoundingClientRect();
+          return { x0: Math.floor(r.left) - 6, y0: Math.floor(r.top) - 6, x1: Math.ceil(r.right) + 6, y1: Math.ceil(r.bottom) + 6 };
+        }).filter((r) => r.x1 - r.x0 > 12 && r.y1 - r.y0 > 12),
+      );
+    }
   }
   const handoff = await page.evaluate(() => window.__handoff);
   check(Math.abs(handoff - 3500) < 60, `${w}x${h}: hand-off at ${Math.round(handoff)}ms (target 3500)`);
@@ -157,8 +185,8 @@ for (const [w, h] of SIZES) {
     document.querySelector('section[data-hero] video').play();
   });
   const top = Math.round(h * 0.3);
-  const d = meanDiff(await region(pre, w, h, 0, top), await region(frame0, w, h, 0, top));
-  check(d < 2, `${w}x${h}: no jump at hand-off (overlay poster vs video frame 0, top 30% mean abs diff ${d.toFixed(2)}/255)`);
+  const d = meanDiff(await region(pre, w, h, 0, top), await region(frame0, w, h, 0, top), w, flying);
+  check(d < 2, `${w}x${h}: no jump at hand-off (overlay poster vs video frame 0, top 30% mean abs diff ${d.toFixed(2)}/255, ${flying.length} logo box(es) excluded)`);
   // pre-existing: the Intro section's shadow-olive.mp4 is an untracked local file (see BUILD_LOG)
   const known = errors.filter((e) => /shadow-olive|Failed to load resource/.test(e));
   const real = errors.filter((e) => !known.includes(e));

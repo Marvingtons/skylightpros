@@ -8,6 +8,7 @@ export function HeroMediaHints() {
   const dom = ReactDOM as unknown as { preload?: Hint; preconnect?: Hint };
   dom.preload?.(heroMedia.mobile.poster, { as: 'image', fetchPriority: 'high', media: PORTRAIT_QUERY });
   dom.preload?.(heroMedia.desktop.poster, { as: 'image', fetchPriority: 'high', media: `not all and ${PORTRAIT_QUERY}` });
-  if (MEDIA_ORIGIN) dom.preconnect?.(MEDIA_ORIGIN, { crossOrigin: '' });
+  // no crossOrigin: the <video> fetches without CORS, so a CORS preconnect would open a socket it can't reuse
+  if (MEDIA_ORIGIN) dom.preconnect?.(MEDIA_ORIGIN);
   return null;
 }
