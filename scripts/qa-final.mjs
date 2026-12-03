@@ -1,8 +1,9 @@
 // Final polish QA. Usage: node scripts/qa-final.mjs [baseUrl] [--only=390x844,...]  → qa/final/
 // Run against a production build (npm run build && npx next start -p 3130).
 // Sizes: 360×740, 390×844, 430×932, 768×1024 (mobile) and 1440×900, 1920×1080.
-//  1. intro (fresh session, real clock): frames at 700 / 1900 / 2950 / 3400 / 3900 / 9000 ms; the
-//     flying head's end box vs the header mark (≤ 1px); after landing the flyer is gone and the mark shows
+//  1. intro (fresh session, real clock): frames at 700 / 1900 / 2950 / 3200 / 3400 / 3600 / 3900 /
+//     9000 ms; mid-flight, each flying logo piece's end box vs its header piece (≤ 1px) and nothing
+//     faded; after landing the flyers are gone and the header's pieces show
 //  2. light spread (fake clock, phase B's own clock): a frame every 50 ms from 2450 to 3500; no frame
 //     may show black on only one axis. In the portrait crop the lit glass is already wider than the
 //     screen before the spread starts, so top/bottom-only black there is the glass itself: reported,
@@ -27,7 +28,7 @@ const SIZES = [
   [1440, 900],
   [1920, 1080],
 ].filter(([w, h]) => !only.length || only.includes(`${w}x${h}`));
-const FRAMES = [700, 1900, 2950, 3400, 3900, 9000];
+const FRAMES = [700, 1900, 2950, 3200, 3400, 3600, 3900, 9000];
 const isMobile = (w) => w < 1024;
 
 await fs.mkdir(`${OUT}/intro`, { recursive: true });
@@ -70,23 +71,30 @@ async function intro(w, h) {
   let landing = null;
   for (const ms of FRAMES) {
     if (ms === 3400) {
-      // mid-flight: jump the flyer's animations to their end, measure, put them back
-      await at(3260);
+      // mid-flight: jump each piece's flight to its end, measure against its header piece, put back
+      await at(3300);
       landing = await page.evaluate(() => {
-        const fl = document.querySelector('[data-head-flyer]');
-        const mark = document.querySelector('[data-header-mark] svg');
-        if (!fl || !mark) return null;
-        const an = [fl, ...fl.querySelectorAll('*')].flatMap((e) => e.getAnimations());
-        an.forEach((a) => a.pause());
-        const keep = an.map((a) => a.currentTime);
-        an.forEach((a) => (a.currentTime = a.effect.getComputedTiming().endTime - 0.01));
-        const f = fl.querySelector('svg').getBoundingClientRect();
-        const m = mark.getBoundingClientRect();
-        an.forEach((a, i) => {
-          a.currentTime = keep[i];
-          a.play();
-        });
-        return { dx: f.x - m.x, dy: f.y - m.y, dw: f.width - m.width, dh: f.height - m.height, animations: an.length };
+        const out = {};
+        for (const key of ['mascot', 'skylight', 'pros']) {
+          const fl = document.querySelector(`[data-flyer-piece="${key}"]`);
+          const target = document.querySelector(`.site-header [data-logo-piece="${key}"] svg`);
+          if (!fl || !target) return null;
+          const an = fl.getAnimations();
+          an.forEach((a) => a.pause());
+          const keep = an.map((a) => a.currentTime);
+          const op = getComputedStyle(fl).opacity;
+          an.forEach((a) => (a.currentTime = a.effect.getComputedTiming().endTime - 0.01));
+          const f = fl.getBoundingClientRect();
+          const m = target.getBoundingClientRect();
+          an.forEach((a, i) => {
+            a.currentTime = keep[i];
+            a.play();
+          });
+          out[key] = { d: Math.max(Math.abs(f.x - m.x), Math.abs(f.y - m.y), Math.abs(f.width - m.width), Math.abs(f.height - m.height)), op, vis: getComputedStyle(fl).visibility };
+        }
+        // the glass logo's pieces have left the overlay (hidden, not faded)
+        out.glassHidden = Array.from(document.querySelectorAll('svg [data-piece]')).every((g) => g.getAttribute('visibility') === 'hidden');
+        return out;
       });
     }
     await at(ms);
@@ -94,16 +102,16 @@ async function intro(w, h) {
     await page.screenshot({ path: file });
     saved.push(file);
   }
-  const d = landing ? Math.max(...['dx', 'dy', 'dw', 'dh'].map((k) => Math.abs(landing[k]))) : Infinity;
-  check(d <= 1, `${w}×${h} head lands on the header mark: worst edge ${landing ? d.toFixed(2) + 'px' : 'no flyer found mid-flight'}`);
+  const keys = ['mascot', 'skylight', 'pros'];
+  const worstD = landing ? Math.max(...keys.map((k) => landing[k].d)) : Infinity;
+  check(worstD <= 1, `${w}×${h} each logo piece lands on its header piece: worst edge ${landing ? worstD.toFixed(2) + 'px' : 'no flyers found mid-flight'} ${landing ? keys.map((k) => k + ' ' + landing[k].d.toFixed(2)).join(', ') : ''}`);
+  check(landing && keys.every((k) => landing[k].op === '1' && landing[k].vis === 'visible') && landing.glassHidden, `${w}×${h} mid-flight: all three pieces fully opaque, the glass copies handed over (${landing ? JSON.stringify(keys.map((k) => landing[k].op)) + ' glass hidden ' + landing.glassHidden : '-'})`);
   const after = await page.evaluate(() => ({
-    flyer: !!document.querySelector('[data-head-flyer]'),
+    flyer: !!document.querySelector('[data-logo-flyer]'),
     pending: document.documentElement.classList.contains('sp-mark-pending'),
-    vis: getComputedStyle(document.querySelector('[data-header-mark]')).visibility,
-    // the wordmark's fade has finished (the "SAN DIEGO" line is styled at 0.75)
-    words: Array.from(document.querySelectorAll('.site-header [data-logo-word]')).map((e) => e.getAnimations().filter((a) => a.playState === 'running').length + ':' + getComputedStyle(e).opacity),
+    pieces: Array.from(document.querySelectorAll('.site-header [data-logo-piece]')).map((e) => getComputedStyle(e).visibility + ':' + getComputedStyle(e).opacity),
   }));
-  check(!after.flyer && !after.pending && after.vis === 'visible' && after.words.every((o) => o.startsWith('0:') && parseFloat(o.slice(2)) >= 0.75), `${w}×${h} after landing: flyer gone, real mark and wordmark showing (${JSON.stringify(after)})`);
+  check(!after.flyer && !after.pending && after.pieces.length === 3 && after.pieces.every((p) => p === 'visible:1'), `${w}×${h} after landing: flyers gone, the header's logo pieces showing (${JSON.stringify(after)})`);
   check(!errors.length, `${w}×${h} intro: no page errors ${errors.join(' | ')}`);
   await ctx.close();
 }
@@ -174,33 +182,55 @@ async function pageChecks(w, h) {
     check(Math.abs(hero.callMid - w / 2) <= 1 && hero.btnW >= w - 40 - 1, `${w}×${h} hero: full-width button (${hero.btnW}px), call link centred`);
   }
 
-  // header layout + marks
+  // header lockup: mascot, "SKYLIGHT", "PROS" on one line
   const hdr = await page.evaluate(() => {
     const r = (el) => el && el.getBoundingClientRect();
-    const mark = r(document.querySelector('[data-header-mark] svg'));
-    const word = r(document.querySelector('.site-header .logo-word'));
-    const lockup = r(document.querySelector('.site-header .logo-lockup'));
-    const menu = r(document.querySelector('.site-header button[aria-controls="mobile-menu"]'));
-    const call = r(document.querySelector('.site-header a[data-header-side]'));
-    const sub = document.querySelector('.site-header .logo-sub');
-    const foot = r(document.querySelector('footer .logo-mark'));
+    const q = (s) => r(document.querySelector(s));
+    const m = q('.site-header [data-logo-piece="mascot"] svg');
+    const sk = q('.site-header [data-logo-piece="skylight"] svg');
+    const pr = q('.site-header [data-logo-piece="pros"] svg');
+    const row = q('.site-header-row');
+    const lockup = document.querySelector('.site-header .logo-lockup');
+    const menu = q('.site-header button[aria-controls="mobile-menu"]');
+    const call = q('.site-header a[data-header-side]');
+    // everything else in the header: text centred on the row's centre line
+    const textMid = (el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rr = Array.from(range.getClientRects()).filter((x) => x.width);
+      return rr.length ? (rr[0].top + rr[0].bottom) / 2 : null;
+    };
+    const others = Array.from(document.querySelectorAll('.site-header-row nav a, .site-header-row a.type-nav, .site-header-row .btn'))
+      .filter((e) => e.offsetParent !== null && e.getBoundingClientRect().width)
+      .map((e) => [e.textContent.trim().slice(0, 12), textMid(e)]);
+    const icons = [menu, call].filter((x) => x && x.width).map((x) => x.top + x.height / 2);
+    const fm = q('footer [data-logo-piece="mascot"] svg');
+    const fs = q('footer [data-logo-piece="skylight"] svg');
+    const fsFill = getComputedStyle(document.querySelector('footer [data-logo-piece="skylight"] path[fill="#F4EEE2"]') || document.body).fill;
     return {
-      markH: mark.height, gap: word.left - mark.right, dy: mark.top + mark.height / 2 - (word.top + word.height / 2),
-      lockMid: lockup.left + lockup.width / 2,
+      mH: m.height, cap: sk.height, gap: sk.left - m.right, wordGap: pr.left - sk.right,
+      base: sk.bottom - (pr.bottom - (pr.height * 3.5) / 278), mid: (m.top + m.bottom) / 2 - (pr.top + pr.bottom) / 2,
+      top: m.top - row.top, rowH: row.height, rowMid: row.top + row.height / 2,
+      lockMid: lockup.getBoundingClientRect().left + lockup.getBoundingClientRect().width / 2,
+      aria: lockup.getAttribute('aria-label'), href: lockup.getAttribute('href'),
+      others, icons,
       menu: menu && menu.width ? [menu.left, menu.width, menu.height] : null,
       call: call && call.width ? [call.right, call.width, call.height] : null,
-      sub: !!sub && getComputedStyle(sub).display !== 'none',
-      footH: foot.height,
-      footColor: getComputedStyle(document.querySelector('footer .logo-mark')).color,
+      foot: [fm.height, fs.height], footCream: fsFill,
     };
   });
-  const markWant = w < 768 ? 24 : 28;
-  check(Math.abs(hdr.markH - markWant) < 0.5 && Math.abs(hdr.gap - 10) < 0.5 && Math.abs(hdr.dy) < 0.75, `${w}×${h} header mark ${hdr.markH}px (want ${markWant}), ${hdr.gap.toFixed(1)}px from the wordmark, centred on its line (Δ${hdr.dy.toFixed(2)})`);
-  check(Math.abs(hdr.footH - 40) < 0.5, `${w}×${h} footer mark ${hdr.footH}px in ${hdr.footColor}`);
+  const lk = w < 768 ? { m: 40, cap: 14 } : { m: 52, cap: 18 };
+  check(Math.abs(hdr.mH - lk.m) < 0.5 && Math.abs(hdr.cap - lk.cap) < 0.5 && Math.abs(hdr.gap - 12) < 0.5 && Math.abs(hdr.wordGap - (lk.cap * 0.35) / 0.72) < 0.5,
+    `${w}×${h} header lockup: mascot ${hdr.mH}px (want ${lk.m}), cap height ${hdr.cap}px (want ${lk.cap}), ${hdr.gap.toFixed(1)}px after the mascot, ${hdr.wordGap.toFixed(1)}px (0.35em) between the words`);
+  check(Math.abs(hdr.base) < 0.5 && Math.abs(hdr.mid) < 0.75 && Math.abs(hdr.lockMid - w / 2) <= 1 && hdr.aria === 'Skylight Pros, home' && hdr.href === '/',
+    `${w}×${h} header lockup: shared baseline (Δ${hdr.base.toFixed(2)}), lettering centred on the mascot (Δ${hdr.mid.toFixed(2)}), centred on the page (${hdr.lockMid.toFixed(1)}), links home as "${hdr.aria}"`);
+  check(Math.abs(hdr.top - 14) < 0.5 && Math.abs(hdr.rowH - (lk.m + 28)) < 0.5, `${w}×${h} header row ${hdr.rowH}px: 14px above and below the mascot (top ${hdr.top.toFixed(1)})`);
+  const offs = [...hdr.others.map(([t, y]) => [t, y - hdr.rowMid]), ...hdr.icons.map((y) => ['icon', y - hdr.rowMid])].filter(([, d]) => Math.abs(d) > 1.5);
+  check(!offs.length, `${w}×${h} the rest of the header stays centred on the row (${hdr.others.length + hdr.icons.length} items) ${offs.map(([t, d]) => t + ' ' + d.toFixed(1)).join('; ')}`);
+  check(Math.abs(hdr.foot[0] - 64) < 0.5 && Math.abs(hdr.foot[1] - 22) < 0.5 && /244, 238, 226/.test(hdr.footCream), `${w}×${h} footer lockup: mascot ${hdr.foot[0]}px, cap ${hdr.foot[1]}px, "SKYLIGHT" in ${hdr.footCream}`);
   if (w < 1024) {
-    check(hdr.menu && hdr.call && hdr.menu[0] < w / 3 && hdr.call[0] > (2 * w) / 3 && Math.abs(hdr.lockMid - w / 2) <= 1, `${w}×${h} header: menu left, lockup centred (${hdr.lockMid.toFixed(1)}), call right`);
+    check(hdr.menu && hdr.call && hdr.menu[0] < w / 3 && hdr.call[0] > (2 * w) / 3, `${w}×${h} header: menu left, lockup centred, call right`);
     check(hdr.menu[1] >= 44 && hdr.menu[2] >= 44 && hdr.call[1] >= 44 && hdr.call[2] >= 44, `${w}×${h} header buttons ≥ 44px (${hdr.menu.slice(1)} / ${hdr.call.slice(1)})`);
-    if (w < 768) check(hdr.sub === w >= 380, `${w}×${h} "SAN DIEGO" ${hdr.sub ? 'shown' : 'hidden'} (hidden under 380px)`);
   }
 
   // scroll through so every reveal has played, then measure the whole page
@@ -399,13 +429,17 @@ async function noFlight(w, h) {
     await page.addInitScript(() => {
       window.__flyer = false;
       new MutationObserver(() => {
-        if (document.querySelector('[data-head-flyer]')) window.__flyer = true;
+        if (document.querySelector('[data-logo-flyer]')) window.__flyer = true;
       }).observe(document, { subtree: true, childList: true });
     });
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.waitForTimeout(2500);
-    const r = await page.evaluate(() => ({ flyer: window.__flyer, vis: getComputedStyle(document.querySelector('[data-header-mark]')).visibility, op: getComputedStyle(document.querySelector('.site-header')).opacity }));
-    check(!r.flyer && r.vis === 'visible' && r.op === '1', `${w}×${h} ${label}: no flight, header mark shown (${JSON.stringify(r)})`);
+    const r = await page.evaluate(() => ({
+      flyer: window.__flyer,
+      pieces: Array.from(document.querySelectorAll('.site-header [data-logo-piece]')).map((e) => getComputedStyle(e).visibility),
+      op: getComputedStyle(document.querySelector('.site-header')).opacity,
+    }));
+    check(!r.flyer && r.pieces.every((v) => v === 'visible') && r.op === '1', `${w}×${h} ${label}: no flight, header logo shown (${JSON.stringify(r)})`);
     await ctx.close();
   }
 }
@@ -416,6 +450,21 @@ for (const [w, h] of SIZES) {
   await spread(w, h);
   await pageChecks(w, h);
   if (w === 390 || w === 1440) await noFlight(w, h);
+}
+// under 360px: the header shows the mascot alone
+{
+  const ctx = await ctxFor(340, 700);
+  await repeatVisit(ctx);
+  const page = await ctx.newPage();
+  await page.goto(base + '/', { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(() => ({
+    words: getComputedStyle(document.querySelector('.site-header .logo-lockup-words')).display,
+    mascot: document.querySelector('.site-header [data-logo-piece="mascot"] svg').getBoundingClientRect().height,
+    overflow: document.documentElement.scrollWidth <= innerWidth,
+  }));
+  check(r.words === 'none' && r.mascot === 40 && r.overflow, `340×700 header: mascot only under 360px (${JSON.stringify(r)})`);
+  await ctx.close();
 }
 await browser.close();
 log(`\n${fails ? fails + ' FAILED' : 'ALL PASSED'}`);

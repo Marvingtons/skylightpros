@@ -1,0 +1,30 @@
+1440×900 skylight    SKYLIGHT 2.38:1   PROS 2.19:1
+1440×900 bedroom     SKYLIGHT 6.79:1   PROS 1.46:1
+1440×900 coffee-mug  SKYLIGHT 8.46:1   PROS 1.48:1
+1440×900 living-room SKYLIGHT 3.55:1   PROS 1.73:1
+1440×900 carafe      SKYLIGHT 2.35:1   PROS 2.39:1
+1440×900 scrolled     glass header: true
+1024×768 skylight    SKYLIGHT 2.74:1   PROS 2.09:1
+1024×768 bedroom     SKYLIGHT 6.80:1   PROS 1.48:1
+1024×768 coffee-mug  SKYLIGHT 7.91:1   PROS 1.47:1
+1024×768 living-room SKYLIGHT 3.60:1   PROS 1.70:1
+1024×768 carafe      SKYLIGHT 2.36:1   PROS 2.21:1
+1024×768 scrolled     glass header: true
+768×1024 skylight    SKYLIGHT 4.34:1   PROS 1.53:1
+768×1024 bedroom     SKYLIGHT 9.56:1   PROS 1.49:1
+768×1024 coffee-mug  SKYLIGHT 5.60:1   PROS 1.04:1
+768×1024 living-room SKYLIGHT 4.01:1   PROS 1.57:1
+768×1024 carafe      SKYLIGHT 3.17:1   PROS 1.25:1
+768×1024 scrolled     glass header: true
+390×844 skylight    SKYLIGHT 2.25:1   PROS 2.23:1
+390×844 bedroom     SKYLIGHT 6.54:1   PROS 1.40:1
+390×844 coffee-mug  SKYLIGHT 8.71:1   PROS 1.48:1
+390×844 living-room SKYLIGHT 3.51:1   PROS 1.75:1
+390×844 carafe      SKYLIGHT 2.35:1   PROS 2.47:1
+390×844 scrolled     glass header: true
+360×740 skylight    SKYLIGHT 2.52:1   PROS 2.16:1
+360×740 bedroom     SKYLIGHT 6.79:1   PROS 1.46:1
+360×740 coffee-mug  SKYLIGHT 8.36:1   PROS 1.48:1
+360×740 living-room SKYLIGHT 3.58:1   PROS 1.72:1
+360×740 carafe      SKYLIGHT 2.37:1   PROS 2.42:1
+360×740 scrolled     glass header: true

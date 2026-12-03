@@ -2,9 +2,6 @@
 
 export const site = {
   name: 'Skylight Pros',
-  // TODO(replace): real logo SVG. Until then the wordmark is set in the `label` text style.
-  wordmark: 'SKYLIGHT PROS',
-  wordmarkIsPlaceholder: true,
   phone: {
     display: '(619) 339-9850',
     href: 'tel:+16193399850',

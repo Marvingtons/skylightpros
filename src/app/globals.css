@@ -343,79 +343,58 @@
   }
 }
 
-/* Logo lockup (components/ui/Logo → LogoLockup): one-colour head mark 10px left of the serif
-   wordmark. Two-row grid: the mark is centred on the "SKYLIGHT PROS" line (row 1) only, "SAN DIEGO"
-   sits under the wordmark (row 2). Mark: 28px desktop / 24px mobile header, 40px footer. */
+/* Logo lockup (components/ui/Logo → LogoLockup): the original artwork in three pieces on one line:
+   mascot, 12px, "SKYLIGHT", 0.35em, "PROS". --cap is the lettering's cap height: "SKYLIGHT"'s box is
+   exactly its cap height, "PROS" shares its scale (its box is 278/271 as tall: the O and S overshoot).
+   The words sit on a shared baseline (bottom-aligned) and the pair is centred on the mascot.
+   0.35em: the em of a face whose caps are 0.72em, i.e. 0.35 × cap / 0.72. */
 .logo-lockup {
-  --mark-h: 28px;
-  display: inline-grid;
-  grid-template-columns: auto auto;
-  column-gap: 10px;
+  --mascot-h: 52px;
+  --cap: 18px;
+  display: inline-flex;
   align-items: center;
-  justify-items: center;
+  gap: 12px;
   line-height: 0;
 }
-.logo-mark-slot {
-  grid-row: 1;
-  grid-column: 1;
+.logo-lockup svg {
   display: block;
-  height: var(--mark-h);
-  line-height: 0;
-}
-.logo-lockup > .logo-word {
-  grid-row: 1;
-  grid-column: 2;
-}
-.logo-lockup > .logo-sub {
-  grid-row: 2;
-  grid-column: 2;
-}
-.logo-mark {
-  display: block;
-  height: var(--mark-h);
   width: auto;
-  flex-shrink: 0;
+}
+.logo-lockup-mascot svg {
+  height: var(--mascot-h);
+}
+.logo-lockup-words {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--cap) * 0.35 / 0.72);
+}
+.logo-lockup-skylight svg {
+  height: var(--cap);
+}
+.logo-lockup-pros svg {
+  height: calc(var(--cap) * 278 / 271);
+  margin-bottom: calc(var(--cap) * -3.5 / 271); /* the O and S overshoot below the baseline */
 }
 @media (max-width: 767px) {
   .logo-lockup--header {
-    --mark-h: 24px;
-    min-height: 44px; /* tap target */
-    align-content: center;
+    --mascot-h: 40px;
+    --cap: 14px;
+    min-height: 44px; /* tap target (the mascot stays centred) */
   }
 }
-@media (max-width: 379px) {
-  .logo-lockup--header > .logo-sub {
+@media (max-width: 359px) {
+  /* under 360px: the mascot alone */
+  .logo-lockup--header .logo-lockup-words {
     display: none;
   }
 }
 .logo-lockup--footer {
-  --mark-h: 40px;
+  --mascot-h: 64px;
+  --cap: 22px;
 }
-/* Home intro: the header's mark stays invisible until the flying head lands on it */
-html.sp-mark-pending [data-header-mark] {
+/* Home intro: the header's pieces stay invisible until the glass logo's pieces land on them */
+html.sp-mark-pending .site-header [data-logo-piece] {
   visibility: hidden;
-}
-
-/* Text wordmark: the display serif, regular, tracked 0.18em (see components/ui/Logo) */
-.logo-word {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(18px, 16.9px + 0.29vw, 22px);
-  letter-spacing: 0.18em;
-  margin-right: -0.18em; /* cancel trailing tracking so it centres optically */
-  line-height: 1;
-  white-space: nowrap;
-}
-.logo-sub {
-  margin-top: 6px;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 12px; /* nothing under 12px */
-  letter-spacing: 0.3em;
-  margin-right: -0.3em;
-  text-transform: uppercase;
-  line-height: 1;
-  opacity: 0.75;
 }
 
 /* Pass 4 — header. Transparent and 88px at the top; past 80px it eases to 68px of ink glass with a
@@ -430,12 +409,13 @@ html.sp-mark-pending [data-header-mark] {
   border-bottom: 1px solid transparent;
 }
 .site-header-row {
-  height: 72px;
-  transition: height 0.6s var(--ease-out3);
+  /* 14px above and below the logo's mascot (40px → 68px; 52px from 768px → 80px), at the top and
+     in the scrolled (glass) state alike */
+  height: 68px;
 }
 @media (min-width: 768px) {
   .site-header-row {
-    height: 88px;
+    height: 80px;
   }
 }
 .site-header[data-glass='true'] {
@@ -443,14 +423,6 @@ html.sp-mark-pending [data-header-mark] {
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
   backdrop-filter: blur(18px) saturate(1.1);
   border-bottom-color: rgba(249, 244, 238, 0.08);
-}
-.site-header[data-glass='true'] .site-header-row {
-  height: 60px;
-}
-@media (min-width: 768px) {
-  .site-header[data-glass='true'] .site-header-row {
-    height: 68px;
-  }
 }
 .site-header[data-hidden='true'] {
   transform: translateY(-100%);

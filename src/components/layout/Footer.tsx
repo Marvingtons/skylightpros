@@ -13,6 +13,9 @@ import { useReveals } from '@/lib/useReveals';
  * screen, and the scrubbed page colour would show it through cream sections), so instead the
  * content staggers in (global reveal system) and drifts up into place with a scrubbed parallax.
  */
+/** a 1.5px cream ring behind the footer mascot, where its navy outline meets the dark footer */
+const FOOTER_MASCOT_OUTLINE = true;
+
 export function Footer() {
   const year = new Date().getFullYear();
   const root = useRef<HTMLElement>(null);
@@ -31,7 +34,7 @@ export function Footer() {
       <div ref={inner}>
       <div className="grid-site pt-section">
         <div data-reveal="fade-up" className="col-span-full mb-u-64 justify-self-start">
-          <LogoLockup className="logo-lockup--footer transition-opacity duration-500 hover:opacity-80" />
+          <LogoLockup tone="dark" mascotOutline={FOOTER_MASCOT_OUTLINE} className="logo-lockup--footer transition-opacity duration-500 hover:opacity-80" />
         </div>
         <p data-reveal="fade-up" className="type-label-muted col-span-full text-cream-70">{footer.lead}</p>
         <a

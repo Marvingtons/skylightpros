@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
-import { Logo } from '@/components/ui/Logo';
+import { LogoLockup } from '@/components/ui/Logo';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { cta, nav, site } from '@/content/site';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
@@ -106,12 +106,12 @@ export function MobileMenu() {
       aria-hidden={!menuOpen}
       className="invisible fixed inset-0 z-[60] flex flex-col bg-ink text-cream opacity-0 lg:hidden"
     >
-      {/* mirrors the mobile header: close where the menu button was, wordmark centred */}
-      <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-gutter">
+      {/* mirrors the mobile header: close where the menu button was, logo centred */}
+      <div className="grid h-[68px] grid-cols-[1fr_auto_1fr] items-center px-gutter md:h-20">
         <button type="button" data-menu-close className="link-draw type-nav flex min-h-11 items-center justify-self-start" onClick={close}>
           Close
         </button>
-        <Logo />
+        <LogoLockup tone="dark" className="logo-lockup--header" />
       </div>
 
       <nav aria-label="Mobile" className="px-gutter pt-u-64">

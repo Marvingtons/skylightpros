@@ -1,41 +1,36 @@
 import Link from 'next/link';
-import { LogoHead } from '@/components/home/LogoMark.generated';
+import { LogoMascot, LogoWordPros, LogoWordSkylight } from '@/components/ui/LogoPieces.generated';
 import { site } from '@/content/site';
 
-/**
- * Text wordmark: "SKYLIGHT PROS" in the display serif, tracked 0.18em, with an optional tiny
- * "SAN DIEGO" in the sans centred beneath it.
- */
-export function Logo({ sub = true, className = '' }: { sub?: boolean; className?: string }) {
-  return (
-    <span className={'inline-flex flex-col items-center leading-none ' + className}>
-      <span className="logo-word">{site.wordmark}</span>
-      {sub && <span className="logo-sub">San Diego</span>}
-    </span>
-  );
-}
+type Props = {
+  className?: string;
+  /** light: original colours. dark: "SKYLIGHT" in cream for dark backgrounds ("PROS" and the mascot unchanged) */
+  tone?: 'light' | 'dark';
+  /** a 1.5px cream ring behind the mascot (dark backgrounds where its navy outline disappears) */
+  mascotOutline?: boolean;
+};
 
 /**
- * Header / footer lockup: the one-colour head mark (LogoHead, currentColor) 10px left of the serif
- * wordmark, linked home as one unit. A two-row grid: the mark is centred on the "SKYLIGHT PROS" line
- * only (row 1), and "SAN DIEGO" sits under the wordmark (row 2). The mark's height comes from
- * `--mark-h` (globals.css → .logo-lockup). `compact` drops the "SAN DIEGO" line.
- * The header's mark carries data-header-mark: the Home intro flies the glass's head onto it.
+ * The logo lockup on one line: mascot, "SKYLIGHT", "PROS", the original artwork in three pieces
+ * (components/ui/LogoPieces.generated, from scripts/build-logo.mjs). Sizes come from CSS
+ * (globals.css → .logo-lockup): --mascot-h and --cap (the lettering's cap height). Both words share
+ * one scale and a baseline; the lettering is centred on the mascot. Links home as one unit.
+ * data-logo-piece marks each piece: the Home intro flies the glass logo's pieces onto the header's.
  */
-export function LogoLockup({ className = '', compact = false, header = false }: { className?: string; compact?: boolean; header?: boolean }) {
+export function LogoLockup({ className = '', tone = 'light', mascotOutline = false }: Props) {
   return (
-    <Link href="/" className={'logo-lockup ' + className} aria-label={`${site.name}, home`} data-compact={compact || undefined}>
-      <span className="logo-mark-slot" data-header-mark={header || undefined}>
-        <LogoHead className="logo-mark" />
+    <Link href="/" className={'logo-lockup ' + className} aria-label={`${site.name}, home`}>
+      <span className="logo-lockup-mascot" data-logo-piece="mascot">
+        <LogoMascot outline={mascotOutline ? { px: 1.5, renderedHeight: 64 } : undefined} />
       </span>
-      <span className="logo-word" data-logo-word>
-        {site.wordmark}
-      </span>
-      {!compact && (
-        <span className="logo-sub" data-logo-word>
-          San Diego
+      <span className="logo-lockup-words">
+        <span className="logo-lockup-skylight" data-logo-piece="skylight">
+          <LogoWordSkylight tone={tone} />
         </span>
-      )}
+        <span className="logo-lockup-pros" data-logo-piece="pros">
+          <LogoWordPros />
+        </span>
+      </span>
     </Link>
   );
 }

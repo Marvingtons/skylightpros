@@ -9,7 +9,7 @@ import { heroMedia, PORTRAIT_QUERY } from '@/lib/media';
 import { releasePreloader } from '@/lib/pageReady';
 import { PRELOADING_CLASS, SESSION_KEY } from '@/lib/preloader-key';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
-import { HEAD_BOX, LOGO_BOX, LogoFull, LogoHead, LogoLines } from './LogoArt.generated';
+import { LOGO_BOX, LogoFull, LogoLines, LogoMascot, LogoWordPros, LogoWordSkylight, MASCOT_BOX, PROS_BOX, SKYLIGHT_BOX } from './LogoArt.generated';
 
 /*
  * Home hero: the intro (line drawing → lit glass → light spreads) and the hero video in one
@@ -66,10 +66,15 @@ function fitLogo(mode: Mode, w: number, h: number) {
 
 /** ms. Phase A (0 → T.glass) always plays; phase B is timed from when it actually starts. */
 const T = { glass: 1500, spread: 2450, handoff: 3500 };
-/** the head flight: logo body fades and the line head fades in (2950, 400ms), the head flies to the
- *  header mark (3200, 700ms; Y leads X by 100ms for a slight upward arc), the header rises (3650) */
-const F = { cross: 2950, crossDur: 400, fly: 3200, flyDur: 700, yDur: 600, wordIn: 3700, wordDur: 400 };
+/** the logo flight: the glass logo's three pieces (mascot, "SKYLIGHT", "PROS") each travel and scale
+ *  to the header's (3200, 700ms); the two words go from stacked to side by side on the way */
+const F = { fly: 3200, flyDur: 700 };
 const FLY_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const PIECES = [
+  { key: 'mascot', box: MASCOT_BOX, Art: LogoMascot },
+  { key: 'skylight', box: SKYLIGHT_BOX, Art: LogoWordSkylight },
+  { key: 'pros', box: PROS_BOX, Art: LogoWordPros },
+] as const;
 /** after phase A, wait at most this long for the poster */
 const MAX_HOLD = 4000;
 const DRAW = 'cubic-bezier(0.65, 0, 0.35, 1)';
@@ -117,10 +122,8 @@ export function HeroIntro() {
   const ui = useRef<HTMLDivElement>(null);
   const fade = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
-  const flyX = useRef<HTMLDivElement>(null);
-  const flyY = useRef<HTMLDivElement>(null);
-  const flyS = useRef<HTMLDivElement>(null);
-  /** the flying head is mounted (portal) from the intro's start until it lands */
+  const flyers = useRef<Record<string, HTMLDivElement | null>>({});
+  /** the flying pieces are mounted (portal) from the intro's start until they land */
   const [flyer, setFlyer] = useState(false);
   const lenis = useLenis();
   const lenisRef = useRef(lenis);
@@ -185,7 +188,6 @@ export function HeroIntro() {
     const q = (s: string) => Array.from(svg.querySelectorAll<SVGElement>(s));
     const roomlines = svg.querySelector<SVGGElement>('[data-roomlines]')!;
     const logolines = svg.querySelector<SVGGElement>('[data-logolines]')!;
-    const logofull = svg.querySelector<SVGGElement>('[data-logofull]')!;
     const header = document.querySelector<HTMLElement>('.site-header');
     const callBar = document.querySelector<HTMLElement>('[data-sticky-call]');
 
@@ -255,9 +257,7 @@ export function HeroIntro() {
       A(logolines, [{ opacity: LOGO_LINE_OPACITY }, { opacity: 0 }], { duration: 450, delay: 250, fill: 'forwards' });
       // light spreads, room lines fade
       A(roomlines, [{ opacity: LINE_OPACITY }, { opacity: 0 }], { duration: 800, easing: 'ease-in', delay: b(T.spread), fill: 'forwards' });
-      // the logo's body and lettering fade while the one-colour head fades in over the head, then flies
-      A(logofull, [{ opacity: 1 }, { opacity: 0 }], { duration: F.crossDur, easing: 'ease-in-out', delay: b(F.cross), fill: 'forwards' });
-      later(crossfade, b(F.cross));
+      // the logo's three pieces fly to the header (they leave the overlay before it fades at hand-off)
       later(fly, b(F.fly));
       const tick = (now: number) => {
         const t = now - lit0 + T.glass;
@@ -268,84 +268,63 @@ export function HeroIntro() {
       later(handoff, b(T.handoff));
     }
 
-    // ---------- head flight (2950 → 3900): transforms and opacity only, on three nested layers:
-    // flyX (translateX + opacity) > flyY (translateY, shorter: Y leads, so the path arcs up) >
-    // flyS (scale from the glass head's size to 1, origin top left). At scale 1 flyS is exactly the
-    // header mark's box, so the swap on landing is the same pixels.
-    const markEl = () => document.querySelector<SVGSVGElement>('[data-header-mark] svg');
-    const headRect = () => {
-      const r = svg.querySelector<SVGRectElement>('[data-headbox]');
+    // ---------- logo flight (3200 → 3900): transforms only. At 3200 each piece of the glass logo is
+    // swapped (same frame, same pixels) for a fixed copy sized as its header piece and scaled down /
+    // up to the glass; each copy then moves and scales to scale 1 on its header piece, where it hands
+    // over to the real one (same artwork, same box: no visible jump).
+    const glassRect = (box: { x: number; y: number; width: number; height: number }, key: string) => {
+      const r = svg.querySelector<SVGRectElement>(`[data-box="${key}"]`);
       const ctm = r?.getScreenCTM();
-      if (!r || !ctm) return null;
-      const p0 = new DOMPoint(HEAD_BOX.x, HEAD_BOX.y).matrixTransform(ctm);
-      const p1 = new DOMPoint(HEAD_BOX.x + HEAD_BOX.width, HEAD_BOX.y + HEAD_BOX.height).matrixTransform(ctm);
+      if (!ctm) return null;
+      const p0 = new DOMPoint(box.x, box.y).matrixTransform(ctm);
+      const p1 = new DOMPoint(box.x + box.width, box.y + box.height).matrixTransform(ctm);
       return { x: p0.x, y: p0.y, width: p1.x - p0.x, height: p1.y - p0.y };
     };
+    const headerPiece = (key: string) => document.querySelector<SVGSVGElement>(`.site-header [data-logo-piece="${key}"] svg`);
     let landed = false;
-    let flying = false;
     const flightAnims: Animation[] = [];
-    const FA = (el: Element | null, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
-      if (!el) return;
-      const a = el.animate(frames, { fill: 'both', ...opts });
-      flightAnims.push(a);
-      anims.push(a);
-      return a;
-    };
-    /** place the flyer at the glass head (sized as the header mark, scaled down/up to the head) */
-    function placeAtHead() {
-      const from = headRect();
-      const to = markEl()?.getBoundingClientRect();
-      if (!from || !to || !to.height || !flyS.current) return null;
-      flyS.current.style.width = to.width + 'px';
-      flyS.current.style.height = to.height + 'px';
-      const color = getComputedStyle(markEl()!).color;
-      if (flyX.current) flyX.current.style.color = color;
-      return { from, to, k: from.height / to.height };
-    }
-    function crossfade() {
-      if (cancelled || landed) return;
-      const g = placeAtHead();
-      if (!g) return land();
-      const { from, k } = g;
-      FA(flyX.current, [{ transform: `translateX(${from.x}px)`, opacity: 0 }, { transform: `translateX(${from.x}px)`, opacity: 1 }], { duration: F.crossDur, easing: 'ease-in-out' });
-      FA(flyY.current, [{ transform: `translateY(${from.y}px)` }, { transform: `translateY(${from.y}px)` }], { duration: 1 });
-      FA(flyS.current, [{ transform: `scale(${k})` }, { transform: `scale(${k})` }], { duration: 1 });
-    }
     function fly() {
       if (cancelled || landed) return;
-      const g = placeAtHead();
-      if (!g) return land();
-      const { from, to, k } = g;
-      flying = true;
+      const plan = PIECES.map(({ key, box }) => {
+        const from = glassRect(box, key);
+        const to = headerPiece(key)?.getBoundingClientRect();
+        const el = flyers.current[key];
+        return from && to && to.height && el ? { key, from, to, el } : null;
+      });
+      if (plan.some((p) => !p)) return land();
       window.addEventListener('resize', snap);
       window.addEventListener('scroll', snap, { passive: true });
-      const left = F.crossDur - (F.fly - F.cross); // the crossfade's remaining time
-      flightAnims.forEach((a) => a.cancel());
-      flightAnims.length = 0;
-      FA(flyX.current, [{ transform: `translateX(${from.x}px)` }, { transform: `translateX(${to.x}px)` }], { duration: F.flyDur, easing: FLY_EASE });
-      FA(flyX.current, [{ opacity: 1 - left / F.crossDur }, { opacity: 1 }], { duration: left, easing: 'linear' });
-      FA(flyY.current, [{ transform: `translateY(${from.y}px)` }, { transform: `translateY(${to.y}px)` }], { duration: F.yDur, easing: FLY_EASE });
-      FA(flyS.current, [{ transform: `scale(${k})` }, { transform: 'scale(1)' }], { duration: F.flyDur, easing: FLY_EASE });
-      later(() => land(false), F.flyDur);
-      // the wordmark (and "SAN DIEGO") fades in beside the mark as it lands
-      const words = document.querySelectorAll('.site-header [data-logo-word]');
-      words.forEach((el) => A(el, [{ opacity: 0 }, { opacity: 1 }], { duration: F.wordDur, easing: 'linear', delay: F.wordIn - F.fly }));
+      for (const p of plan) {
+        const { key, from, to, el } = p!;
+        el.style.width = to.width + 'px';
+        el.style.height = to.height + 'px';
+        const k = from.height / to.height;
+        const a = el.animate(
+          [
+            { transform: `translate(${from.x}px, ${from.y}px) scale(${k})`, visibility: 'visible' },
+            { transform: `translate(${to.x}px, ${to.y}px) scale(1)`, visibility: 'visible' },
+          ],
+          { duration: F.flyDur, easing: FLY_EASE, fill: 'both' },
+        );
+        flightAnims.push(a);
+        anims.push(a);
+        svg.querySelector<SVGGElement>(`[data-piece="${key}"]`)?.setAttribute('visibility', 'hidden');
+      }
+      later(land, F.flyDur);
     }
-    const wordAnims = () => Array.from(document.querySelectorAll('.site-header [data-logo-word]')).flatMap((el) => el.getAnimations());
-    /** swap the flyer for the real header mark. snapped: cut short (resize / scroll mid-flight, or
-     *  nothing to measure), so the wordmark jumps to its final state too */
-    function land(snapped = true) {
+    /** hand over to the real header pieces (also: snap there on resize / scroll mid-flight) */
+    function land() {
       if (landed) return;
       landed = true;
       window.removeEventListener('resize', snap);
       window.removeEventListener('scroll', snap);
       html.classList.remove('sp-mark-pending');
       flightAnims.forEach((a) => a.cancel());
-      if (snapped) wordAnims().forEach((a) => a.finish());
+      svg.querySelectorAll('[data-piece]').forEach((g) => g.setAttribute('visibility', 'hidden'));
       setFlyer(false);
     }
     function snap() {
-      land(true);
+      land();
     }
 
     function handoff() {
@@ -366,8 +345,8 @@ export function HeroIntro() {
           { opacity: 0, transform: 'translateY(10px)' },
           { opacity: 1, transform: 'translateY(0)' },
         ];
-        // the header's sides rise in; its lockup does not move (the head lands on the mark slot and
-        // the wordmark fades in beside it, see fly()), so the landing is pixel-exact
+        // the header's sides rise in; its lockup does not move (the logo's pieces land on it, see
+        // fly()), so the landing is pixel-exact
         const sides = header ? Array.from(header.querySelectorAll('.site-header-row > :not(.logo-lockup)')) : [];
         [ui.current, ...sides].filter(Boolean).forEach((el) => A(el!, rise, { duration: 800, easing: RISE }));
         if (fade.current) A(fade.current, [{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: RISE });
@@ -494,8 +473,10 @@ export function HeroIntro() {
             )}
             <g data-logofull transform={logoT}>
               <LogoFull />
-              {/* the one-colour head's box, measured with getScreenCTM for the head flight */}
-              <rect data-headbox x={HEAD_BOX.x} y={HEAD_BOX.y} width={HEAD_BOX.width} height={HEAD_BOX.height} fill="none" />
+              {/* each piece's box, measured with getScreenCTM for the logo flight */}
+              {PIECES.map(({ key, box }) => (
+                <rect key={key} data-box={key} x={box.x} y={box.y} width={box.width} height={box.height} fill="none" />
+              ))}
             </g>
           </g>
           <g data-roomlines fill="none" stroke="#E9DFCB" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity={LINE_OPACITY}>
@@ -513,12 +494,19 @@ export function HeroIntro() {
 
       {flyer &&
         createPortal(
-          <div ref={flyX} data-head-flyer aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[70] opacity-0 will-change-transform">
-            <div ref={flyY} className="will-change-transform">
-              <div ref={flyS} className="origin-top-left will-change-transform">
-                <LogoHead className="block h-full w-full" />
+          <div data-logo-flyer aria-hidden="true" className="pointer-events-none fixed inset-0 z-[70]">
+            {PIECES.map(({ key, Art }) => (
+              <div
+                key={key}
+                ref={(el) => {
+                  flyers.current[key] = el;
+                }}
+                data-flyer-piece={key}
+                className="invisible absolute left-0 top-0 origin-top-left will-change-transform [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
+              >
+                <Art />
               </div>
-            </div>
+            ))}
           </div>,
           document.body,
         )}
