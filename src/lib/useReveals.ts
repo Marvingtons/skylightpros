@@ -17,7 +17,7 @@ import { whenPageReady } from './pageReady';
  * Elements are hidden by CSS until wired (`.js [data-reveal]:not([data-reveal-on])`, with a CSS
  * fallback that shows them after 3s if scripts never run), so nothing "just appears".
  */
-export function useReveals(scope: React.RefObject<HTMLElement> | (() => HTMLElement | null), deps: unknown[] = []) {
+export function useReveals(scope: React.RefObject<HTMLElement | null> | (() => HTMLElement | null), deps: unknown[] = []) {
   useEffect(() => {
     const root = typeof scope === 'function' ? scope() : scope.current;
     if (!root) return;

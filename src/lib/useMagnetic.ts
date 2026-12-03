@@ -6,7 +6,7 @@ import { gsap, prefersReducedMotion } from './gsap';
  * Desktop-only magnetic pull: the element drifts up to `max` px toward the cursor while it is
  * over it, and eases back on leave. Off for touch / coarse pointers and reduced motion.
  */
-export function useMagnetic(ref: React.RefObject<HTMLElement>, enabled = true, max = 6) {
+export function useMagnetic(ref: React.RefObject<HTMLElement | null>, enabled = true, max = 6) {
   useEffect(() => {
     const el = ref.current;
     if (!el || !enabled || prefersReducedMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;

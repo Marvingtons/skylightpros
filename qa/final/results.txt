@@ -93,8 +93,8 @@ PASS  768×1024 each logo piece lands on its header piece: worst edge 0.00px mas
 PASS  768×1024 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
 PASS  768×1024 after landing: flyers gone, the header's logo pieces showing ({"flyer":false,"pending":false,"pieces":["visible:1","visible:1","visible:1"]})
 PASS  768×1024 intro: no page errors 
-PASS  768×1024 spread: no frame with black left/right only (0) — 2450:-Y 2500:-Y 2550:-Y 2600:-Y 2650:-Y 2700:-Y 2750:-- 2800:-- 2850:-- 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
-INFO  768×1024 spread: 6 frame(s) with black top/bottom only: the portrait crop's lit glass already spans the screen width before the spread
+PASS  768×1024 spread: no frame with black left/right only (0) — 2450:-Y 2500:-Y 2550:-Y 2600:-Y 2650:-Y 2700:-Y 2750:-Y 2800:-Y 2850:-- 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
+INFO  768×1024 spread: 8 frame(s) with black top/bottom only: the portrait crop's lit glass already spans the screen width before the spread
 PASS  768×1024 hero loads the mobile video, poster and first-paint image (hero-mobile-v1.mp4, hero-poster-mobile.jpg, hero-poster-mobile.jpg)
 PASS  768×1024 hero is the full small viewport (1024 / 1024)
 PASS  768×1024 hero text inside the bottom 44% (top at 71.1%)
@@ -124,7 +124,7 @@ PASS  1440×900 each logo piece lands on its header piece: worst edge 0.00px mas
 PASS  1440×900 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
 PASS  1440×900 after landing: flyers gone, the header's logo pieces showing ({"flyer":false,"pending":false,"pieces":["visible:1","visible:1","visible:1"]})
 PASS  1440×900 intro: no page errors 
-PASS  1440×900 spread: no frame with black left/right only (0) — 2450:XY 2500:XY 2550:XY 2600:XY 2650:XY 2700:XY 2750:XY 2800:XY 2850:XY 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
+PASS  1440×900 spread: no frame with black left/right only (0) — 2450:XY 2500:XY 2550:XY 2600:XY 2650:XY 2700:XY 2750:XY 2800:XY 2850:-- 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
 PASS  1440×900 spread: no frame with black top/bottom only (0)
 PASS  1440×900 hero loads the desktop video, poster and first-paint image (hero-desktop-v1.mp4, hero-poster-desktop.jpg, hero-poster-desktop.jpg)
 PASS  1440×900 header lockup: mascot 52px (want 52), cap height 18px (want 18), 12.0px after the mascot, 8.8px (0.35em) between the words
@@ -145,7 +145,7 @@ PASS  1920×1080 each logo piece lands on its header piece: worst edge 0.00px ma
 PASS  1920×1080 mid-flight: all three pieces fully opaque, the glass copies handed over (["1","1","1"] glass hidden true)
 PASS  1920×1080 after landing: flyers gone, the header's logo pieces showing ({"flyer":false,"pending":false,"pieces":["visible:1","visible:1","visible:1"]})
 PASS  1920×1080 intro: no page errors 
-PASS  1920×1080 spread: no frame with black left/right only (0) — 2450:XY 2500:XY 2550:XY 2600:XY 2650:XY 2700:XY 2750:XY 2800:-- 2850:-- 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
+PASS  1920×1080 spread: no frame with black left/right only (0) — 2450:XY 2500:XY 2550:XY 2600:XY 2650:XY 2700:XY 2750:-- 2800:-- 2850:-- 2900:-- 2950:-- 3000:-- 3050:-- 3100:-- 3150:-- 3200:-- 3250:-- 3300:-- 3350:-- 3400:-- 3450:-- 3500:--
 PASS  1920×1080 spread: no frame with black top/bottom only (0)
 PASS  1920×1080 hero loads the desktop video, poster and first-paint image (hero-desktop-v1.mp4, hero-poster-desktop.jpg, hero-poster-desktop.jpg)
 PASS  1920×1080 header lockup: mascot 52px (want 52), cap height 18px (want 18), 12.0px after the mascot, 8.8px (0.35em) between the words

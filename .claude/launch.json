@@ -32,6 +32,17 @@
         "3130"
       ],
       "port": 3130
+    },
+    {
+      "name": "cf-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "opennextjs-cloudflare",
+        "preview",
+        "--port",
+        "3150"
+      ],
+      "port": 3150
     }
   ]
 }

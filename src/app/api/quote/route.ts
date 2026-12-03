@@ -1,7 +1,7 @@
 import { quoteSchema, formatPhone, type QuoteInput } from '@/lib/quote-schema';
 
-// Edge-compatible: Web APIs only (fetch, Request, Response). Runs on Cloudflare in production.
-export const runtime = 'edge';
+// Web APIs only (fetch, Request, Response). Runs in the Node.js runtime on Cloudflare Workers via
+// OpenNext, which does not support `runtime = 'edge'`.
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
