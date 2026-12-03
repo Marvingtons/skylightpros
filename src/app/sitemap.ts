@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { projects } from '@/content/projects';
+import { realProjects } from '@/content/projects';
 import { siteUrl } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,6 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...pages.map((p) => ({ url: siteUrl + p.path, lastModified: now, changeFrequency: p.freq, priority: p.priority })),
-    ...projects.map((p) => ({ url: `${siteUrl}/projects/${p.slug}`, lastModified: now, changeFrequency: 'yearly' as const, priority: 0.5 })),
+    ...realProjects.map((p) => ({ url: `${siteUrl}/projects/${p.slug}`, lastModified: now, changeFrequency: 'yearly' as const, priority: 0.5 })),
   ];
 }

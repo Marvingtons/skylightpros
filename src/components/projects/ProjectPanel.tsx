@@ -16,12 +16,14 @@ type Props = {
 /**
  * Full-bleed project image with a small title block laid over it (Lenval's project panels).
  * A bottom gradient (shade-60) keeps the cream text AA over any photo.
+ * Real project: location, name and "View project", the whole panel links to its page.
+ * Placeholder (isPlaceholder): room type and one line of copy, no link.
  */
 export function ProjectPanel({ project, titleAt = 'bottom-left', aspect = 'aspect-[4/5] md:aspect-[16/8]', sizes = '100vw' }: Props) {
   const right = titleAt === 'bottom-right';
-  return (
-    <article className="group relative">
-      <Link href={'/projects/' + project.slug} data-cursor="view" className="relative block">
+  const real = !project.isPlaceholder;
+  const inner = (
+    <>
         <RevealImage className={aspect + ' w-full'}>
           <Parallax>
             <Picture
@@ -35,11 +37,21 @@ export function ProjectPanel({ project, titleAt = 'bottom-left', aspect = 'aspec
         </RevealImage>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.62)] via-[rgba(0,0,0,0.12)] to-transparent" />
         <div data-reveal="fade-up" className={'absolute bottom-0 flex max-w-[90%] flex-col gap-2 p-u-16 text-cream md:p-u-24 ' + (right ? 'right-0 items-end text-right' : 'left-0 items-start')}>
-          <p className="type-label">{project.location}</p>
+          {real && project.location && <p className="type-label">{project.location}</p>}
           <h3 className="type-display-md">{project.name}</h3>
-          <span className="link-line type-button mt-1">{projectsSection.cardLink}</span>
+          {real ? <span className="link-line type-button mt-1">{projectsSection.cardLink}</span> : <p className="type-body max-w-[36ch]">{project.summary}</p>}
         </div>
-      </Link>
+    </>
+  );
+  return (
+    <article className="group relative">
+      {real ? (
+        <Link href={'/projects/' + project.slug} data-cursor="view" className="relative block">
+          {inner}
+        </Link>
+      ) : (
+        <div className="relative">{inner}</div>
+      )}
     </article>
   );
 }

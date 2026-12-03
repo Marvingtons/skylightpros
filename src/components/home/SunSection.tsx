@@ -38,7 +38,8 @@ export function SunSection() {
       {/* right side only, faded out toward the drawing */}
       <ShadowOverlay variant="skylight" opacity={0.16} className="!left-[50%] [mask-image:linear-gradient(to_right,transparent,#000_35%)]" />
       <div className="grid-site relative items-center gap-y-u-64">
-        <div className="col-span-full -ml-[6vw] md:col-span-7 md:col-start-1 md:-ml-[11vw]">
+        {/* 768–899px: stacked (the text column would be under 300px, lines under 38 characters) */}
+        <div className="col-span-full -ml-[6vw] md:col-span-7 md:col-start-1 md:-ml-[11vw] md:max-[899px]:col-span-full md:max-[899px]:mx-auto md:max-[899px]:w-[80%]">
           <div ref={wipe} className="relative opacity-70 mix-blend-multiply">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -53,7 +54,7 @@ export function SunSection() {
           </div>
         </div>
 
-        <div className="col-span-full flex flex-col items-start md:col-span-5 md:col-start-8 md:items-center md:text-center">
+        <div className="col-span-full flex flex-col items-start md:col-span-5 md:col-start-8 md:items-center md:text-center md:max-[899px]:col-span-full md:max-[899px]:col-start-1">
           <SectionLabel>{sunSection.label}</SectionLabel>
           <SplitHeadline
             id="sun-title"
@@ -61,7 +62,7 @@ export function SunSection() {
             textAlign="center"
             lines={sunSection.headline.map((text) => ({ text, colStart: 1 }))}
           />
-          <p data-reveal="fade-up" className="type-body-lg mt-u-48 max-w-[40ch]">{sunSection.text}</p>
+          <p data-reveal="fade-up" className="type-body-lg mt-8 max-w-[40ch]">{sunSection.text}</p>
           <div data-reveal="fade-up" className="mt-u-32">
             <Button href={sunSection.link.href} label={sunSection.link.label} variant="text" tone="dark" arrow />
           </div>

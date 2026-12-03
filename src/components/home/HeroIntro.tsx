@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLenis } from '@/components/motion/SmoothScroll';
 import { Button } from '@/components/ui/Button';
 import { homeHero, site } from '@/content/site';
@@ -8,7 +9,7 @@ import { heroMedia, PORTRAIT_QUERY } from '@/lib/media';
 import { releasePreloader } from '@/lib/pageReady';
 import { PRELOADING_CLASS, SESSION_KEY } from '@/lib/preloader-key';
 import { useIsoLayoutEffect } from '@/lib/useIsoLayoutEffect';
-import { LOGO_BOX, LogoFull, LogoLines } from './LogoArt.generated';
+import { HEAD_BOX, LOGO_BOX, LogoFull, LogoHead, LogoLines } from './LogoArt.generated';
 
 /*
  * Home hero: the intro (line drawing → lit glass → light spreads) and the hero video in one
@@ -30,8 +31,15 @@ const H = 1076;
 const VIEWBOX = { desktop: `0 0 ${W} ${H}`, mobile: '660.5 0 605 1076' } as const;
 const FRAME = { x0: 546, y0: 293, x1: 1388, y1: 793 };
 const GLASS = { x0: 600, y0: 338, x1: 1338, y1: 742 };
-/** where the lit rect ends: beyond all four screen edges (blur included) */
-const SPREAD = { x0: -260, y0: -260, x1: 2186, y1: 1336 };
+/**
+ * The lit rect's edge is soft (feGaussianBlur stdDeviation 20). The screen edge stops being black
+ * when the mask there passes ~0.16, i.e. when the rect's edge is 1σ (20 units) past it: that is the
+ * moment aligned on all four sides. (Aligning the fully white point instead leaves the faster x
+ * edges darker for a frame: they cover more ground in the same time.)
+ */
+const SOFT = -20;
+/** spread progress (0..1) at which all four edges stop being black together; by 1 they are fully lit */
+const SPREAD_REACH = 0.7;
 const CREASES = [
   [546, 293, 82, 0],
   [1388, 293, 1822, 0],
@@ -58,6 +66,10 @@ function fitLogo(mode: Mode, w: number, h: number) {
 
 /** ms. Phase A (0 → T.glass) always plays; phase B is timed from when it actually starts. */
 const T = { glass: 1500, spread: 2450, handoff: 3500 };
+/** the head flight: logo body fades and the line head fades in (2950, 400ms), the head flies to the
+ *  header mark (3200, 700ms; Y leads X by 100ms for a slight upward arc), the header rises (3650) */
+const F = { cross: 2950, crossDur: 400, fly: 3200, flyDur: 700, yDur: 600, wordIn: 3700, wordDur: 400 };
+const FLY_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 /** after phase A, wait at most this long for the poster */
 const MAX_HOLD = 4000;
 const DRAW = 'cubic-bezier(0.65, 0, 0.35, 1)';
@@ -74,6 +86,29 @@ const cubicInOut = (t: number) => {
 
 type Mode = keyof typeof VIEWBOX;
 
+/** the part of the 1926×1076 frame this screen shows (xMidYMid slice), in frame units */
+function visibleFrame(mode: Mode, w: number, h: number) {
+  const [vx, vy, vw, vh] = VIEWBOX[mode].split(' ').map(Number);
+  const s = Math.max(w / vw, h / vh);
+  const cx = vx + vw / 2;
+  const cy = vy + vh / 2;
+  return { x0: cx - w / s / 2, x1: cx + w / s / 2, y0: cy - h / s / 2, y1: cy + h / s / 2 };
+}
+/**
+ * Where the lit rect ends. Each edge moves linearly from the glass, so to have all four reach the
+ * screen at the same moment, each edge's end is placed so that at progress SPREAD_REACH it sits
+ * SOFT beyond the visible screen edge (the visible edge after the slice crop, not the full frame).
+ */
+function spreadEnd(vis: ReturnType<typeof visibleFrame>) {
+  const end = (g: number, v: number) => g + (v - g) / SPREAD_REACH;
+  return {
+    x0: Math.min(end(GLASS.x0, vis.x0 - SOFT), GLASS.x0),
+    y0: Math.min(end(GLASS.y0, vis.y0 - SOFT), GLASS.y0),
+    x1: Math.max(end(GLASS.x1, vis.x1 + SOFT), GLASS.x1),
+    y1: Math.max(end(GLASS.y1, vis.y1 + SOFT), GLASS.y1),
+  };
+}
+
 export function HeroIntro() {
   const root = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -82,6 +117,11 @@ export function HeroIntro() {
   const ui = useRef<HTMLDivElement>(null);
   const fade = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
+  const flyX = useRef<HTMLDivElement>(null);
+  const flyY = useRef<HTMLDivElement>(null);
+  const flyS = useRef<HTMLDivElement>(null);
+  /** the flying head is mounted (portal) from the intro's start until it lands */
+  const [flyer, setFlyer] = useState(false);
   const lenis = useLenis();
   const lenisRef = useRef(lenis);
   // same on server and first client render; the layout effect picks the real one before paint
@@ -113,6 +153,7 @@ export function HeroIntro() {
     setMode(m);
     const box = root.current!.getBoundingClientRect();
     setLogoWidth(fitLogo(m, box.width, box.height));
+    const SPREAD = spreadEnd(visibleFrame(m, box.width, box.height));
     const media = heroMedia[m];
     v.poster = media.poster;
     const reduce = prefersReducedMotion();
@@ -132,7 +173,8 @@ export function HeroIntro() {
     }
 
     // ---------- intro ----------
-    html.classList.add('sp-intro-js', 'sp-locked'); // sp-intro-js cancels the CSS failsafe
+    html.classList.add('sp-intro-js', 'sp-locked', 'sp-mark-pending'); // sp-intro-js cancels the CSS failsafe
+    setFlyer(true);
     lenisRef.current?.stop();
     try {
       sessionStorage.setItem(SESSION_KEY, '1');
@@ -206,12 +248,17 @@ export function HeroIntro() {
     function maybeLight() {
       if (cancelled || !lineDone || !posterReady || lit0) return;
       lit0 = performance.now();
+      // phase B's own clock (t = T.glass here) for scripts/qa-final.mjs: B can start late (poster)
+      svg.setAttribute('data-lit', String(lit0 - T.glass));
       const b = (ms: number) => ms - T.glass; // phase B offsets
       // glass lights, then the logo lines leave the full-colour logo on the sky
       A(logolines, [{ opacity: LOGO_LINE_OPACITY }, { opacity: 0 }], { duration: 450, delay: 250, fill: 'forwards' });
       // light spreads, room lines fade
       A(roomlines, [{ opacity: LINE_OPACITY }, { opacity: 0 }], { duration: 800, easing: 'ease-in', delay: b(T.spread), fill: 'forwards' });
-      A(logofull, [{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-in-out', delay: b(T.handoff - 550), fill: 'forwards' });
+      // the logo's body and lettering fade while the one-colour head fades in over the head, then flies
+      A(logofull, [{ opacity: 1 }, { opacity: 0 }], { duration: F.crossDur, easing: 'ease-in-out', delay: b(F.cross), fill: 'forwards' });
+      later(crossfade, b(F.cross));
+      later(fly, b(F.fly));
       const tick = (now: number) => {
         const t = now - lit0 + T.glass;
         setLit(cubicInOut((t - T.glass) / 750), cubicInOut((t - T.spread) / 1000));
@@ -219,6 +266,86 @@ export function HeroIntro() {
       };
       raf = requestAnimationFrame(tick);
       later(handoff, b(T.handoff));
+    }
+
+    // ---------- head flight (2950 → 3900): transforms and opacity only, on three nested layers:
+    // flyX (translateX + opacity) > flyY (translateY, shorter: Y leads, so the path arcs up) >
+    // flyS (scale from the glass head's size to 1, origin top left). At scale 1 flyS is exactly the
+    // header mark's box, so the swap on landing is the same pixels.
+    const markEl = () => document.querySelector<SVGSVGElement>('[data-header-mark] svg');
+    const headRect = () => {
+      const r = svg.querySelector<SVGRectElement>('[data-headbox]');
+      const ctm = r?.getScreenCTM();
+      if (!r || !ctm) return null;
+      const p0 = new DOMPoint(HEAD_BOX.x, HEAD_BOX.y).matrixTransform(ctm);
+      const p1 = new DOMPoint(HEAD_BOX.x + HEAD_BOX.width, HEAD_BOX.y + HEAD_BOX.height).matrixTransform(ctm);
+      return { x: p0.x, y: p0.y, width: p1.x - p0.x, height: p1.y - p0.y };
+    };
+    let landed = false;
+    let flying = false;
+    const flightAnims: Animation[] = [];
+    const FA = (el: Element | null, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
+      if (!el) return;
+      const a = el.animate(frames, { fill: 'both', ...opts });
+      flightAnims.push(a);
+      anims.push(a);
+      return a;
+    };
+    /** place the flyer at the glass head (sized as the header mark, scaled down/up to the head) */
+    function placeAtHead() {
+      const from = headRect();
+      const to = markEl()?.getBoundingClientRect();
+      if (!from || !to || !to.height || !flyS.current) return null;
+      flyS.current.style.width = to.width + 'px';
+      flyS.current.style.height = to.height + 'px';
+      const color = getComputedStyle(markEl()!).color;
+      if (flyX.current) flyX.current.style.color = color;
+      return { from, to, k: from.height / to.height };
+    }
+    function crossfade() {
+      if (cancelled || landed) return;
+      const g = placeAtHead();
+      if (!g) return land();
+      const { from, k } = g;
+      FA(flyX.current, [{ transform: `translateX(${from.x}px)`, opacity: 0 }, { transform: `translateX(${from.x}px)`, opacity: 1 }], { duration: F.crossDur, easing: 'ease-in-out' });
+      FA(flyY.current, [{ transform: `translateY(${from.y}px)` }, { transform: `translateY(${from.y}px)` }], { duration: 1 });
+      FA(flyS.current, [{ transform: `scale(${k})` }, { transform: `scale(${k})` }], { duration: 1 });
+    }
+    function fly() {
+      if (cancelled || landed) return;
+      const g = placeAtHead();
+      if (!g) return land();
+      const { from, to, k } = g;
+      flying = true;
+      window.addEventListener('resize', snap);
+      window.addEventListener('scroll', snap, { passive: true });
+      const left = F.crossDur - (F.fly - F.cross); // the crossfade's remaining time
+      flightAnims.forEach((a) => a.cancel());
+      flightAnims.length = 0;
+      FA(flyX.current, [{ transform: `translateX(${from.x}px)` }, { transform: `translateX(${to.x}px)` }], { duration: F.flyDur, easing: FLY_EASE });
+      FA(flyX.current, [{ opacity: 1 - left / F.crossDur }, { opacity: 1 }], { duration: left, easing: 'linear' });
+      FA(flyY.current, [{ transform: `translateY(${from.y}px)` }, { transform: `translateY(${to.y}px)` }], { duration: F.yDur, easing: FLY_EASE });
+      FA(flyS.current, [{ transform: `scale(${k})` }, { transform: 'scale(1)' }], { duration: F.flyDur, easing: FLY_EASE });
+      later(() => land(false), F.flyDur);
+      // the wordmark (and "SAN DIEGO") fades in beside the mark as it lands
+      const words = document.querySelectorAll('.site-header [data-logo-word]');
+      words.forEach((el) => A(el, [{ opacity: 0 }, { opacity: 1 }], { duration: F.wordDur, easing: 'linear', delay: F.wordIn - F.fly }));
+    }
+    const wordAnims = () => Array.from(document.querySelectorAll('.site-header [data-logo-word]')).flatMap((el) => el.getAnimations());
+    /** swap the flyer for the real header mark. snapped: cut short (resize / scroll mid-flight, or
+     *  nothing to measure), so the wordmark jumps to its final state too */
+    function land(snapped = true) {
+      if (landed) return;
+      landed = true;
+      window.removeEventListener('resize', snap);
+      window.removeEventListener('scroll', snap);
+      html.classList.remove('sp-mark-pending');
+      flightAnims.forEach((a) => a.cancel());
+      if (snapped) wordAnims().forEach((a) => a.finish());
+      setFlyer(false);
+    }
+    function snap() {
+      land(true);
     }
 
     function handoff() {
@@ -239,10 +366,11 @@ export function HeroIntro() {
           { opacity: 0, transform: 'translateY(10px)' },
           { opacity: 1, transform: 'translateY(0)' },
         ];
-        const els = [ui.current, header?.querySelector('.site-header-row')].filter(Boolean) as Element[];
-        els.forEach((el) => A(el, rise, { duration: 800, easing: RISE }));
+        // the header's sides rise in; its lockup does not move (the head lands on the mark slot and
+        // the wordmark fades in beside it, see fly()), so the landing is pixel-exact
+        const sides = header ? Array.from(header.querySelectorAll('.site-header-row > :not(.logo-lockup)')) : [];
+        [ui.current, ...sides].filter(Boolean).forEach((el) => A(el!, rise, { duration: 800, easing: RISE }));
         if (fade.current) A(fade.current, [{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: RISE });
-        if (header) A(header, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'linear' });
         if (callBar) A(callBar, [{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: RISE });
         html.classList.remove(PRELOADING_CLASS);
         // drop the finished fills so later styles (header hide-on-scroll, parallax) own the elements
@@ -259,8 +387,11 @@ export function HeroIntro() {
       timers.forEach(clearTimeout);
       cancelAnimationFrame(raf);
       anims.forEach((a) => a.cancel());
+      window.removeEventListener('resize', snap);
+      window.removeEventListener('scroll', snap);
       svg.removeAttribute('data-playing');
-      html.classList.remove('sp-locked');
+      html.classList.remove('sp-locked', 'sp-mark-pending');
+      setFlyer(false);
       lenisRef.current?.start();
       // a real unmount mid-intro (not the StrictMode rerun): let the rest of the site show
       const section = root.current;
@@ -332,8 +463,8 @@ export function HeroIntro() {
         aria-label={homeHero.videoLabel}
       />
 
-      {/* cream fade behind the text (hero UI: hidden until hand-off). Bottom 30% on desktop, 48% on
-          phones, 0 at its top edge easing to 0.7 at the bottom (see globals.css → .hero-fade) */}
+      {/* cream fade behind the text (hero UI: hidden until hand-off). One even linear band across the
+          full width: bottom 38% from 1024px, 56% below (see globals.css → .hero-fade) */}
       <div ref={fade} data-hero-fade aria-hidden="true" className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 z-[1]" />
       {/* darkens as the next section covers the hero */}
       <div ref={shade} className="pointer-events-none absolute inset-0 z-[2] bg-black opacity-0" />
@@ -363,6 +494,8 @@ export function HeroIntro() {
             )}
             <g data-logofull transform={logoT}>
               <LogoFull />
+              {/* the one-colour head's box, measured with getScreenCTM for the head flight */}
+              <rect data-headbox x={HEAD_BOX.x} y={HEAD_BOX.y} width={HEAD_BOX.width} height={HEAD_BOX.height} fill="none" />
             </g>
           </g>
           <g data-roomlines fill="none" stroke="#E9DFCB" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity={LINE_OPACITY}>
@@ -378,28 +511,38 @@ export function HeroIntro() {
         </svg>
       )}
 
-      {/* hero text. Phones: one bottom-aligned column inside the bottom 42% of the screen. */}
+      {flyer &&
+        createPortal(
+          <div ref={flyX} data-head-flyer aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[70] opacity-0 will-change-transform">
+            <div ref={flyY} className="will-change-transform">
+              <div ref={flyS} className="origin-top-left will-change-transform">
+                <LogoHead className="block h-full w-full" />
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+
+      {/* hero text. Desktop (≥1024): the header's container, two bottom-aligned columns, the button's
+          bottom on the headline's last baseline, 64px above the hero's bottom. Below 1024: one
+          bottom-aligned column inside the bottom 44% of the screen. See globals.css → .hero-copy */}
       <div ref={ui} data-hero-ui className="absolute inset-x-0 bottom-0 z-20">
-        <div className="grid-site hero-copy items-end md:gap-y-u-32 md:pb-u-64">
-          <div className="hero-plate col-span-full w-fit md:col-span-7">
-            <p className="type-label hero-glow font-semibold text-[#3D3420]">{homeHero.eyebrow}</p>
-            <h1 id="hero-title" className="type-display-xl hero-title hero-glow mt-2.5 md:mt-u-16">
+        <div className="hero-copy">
+          <div className="hero-head">
+            <p className="hero-eyebrow">{homeHero.eyebrow}</p>
+            <h1 id="hero-title" className="hero-title">
               {homeHero.headline[0]}
               <br />
               {homeHero.headline[1]}
             </h1>
           </div>
-          <div className="hero-plate col-span-full mt-3.5 flex flex-col items-stretch gap-3.5 md:col-span-4 md:col-start-9 md:mt-0 md:items-start md:gap-u-24">
-            <p className="type-body hero-sub hero-glow max-w-[34ch] text-[#1E1B16]">{homeHero.subline}</p>
-            <div className="flex flex-col items-stretch md:flex-row md:flex-wrap md:items-center md:gap-x-u-24 md:gap-y-u-16">
-              <Button href={homeHero.primaryCta.href} label={homeHero.primaryCta.label} tone="dark" className="btn--solid min-h-12 max-md:w-full" arrow />
-              <Button
-                href={site.phone.href}
-                label={`${homeHero.phoneCtaPrefix} ${site.phone.display}`}
-                variant="text"
-                tone="dark"
-                className="hero-call hero-glow min-h-11 self-center !text-[#1E1B16] md:self-auto"
-              />
+          <div className="hero-side">
+            <p className="hero-sub">{homeHero.subline}</p>
+            <div className="hero-actions">
+              <Button href={homeHero.primaryCta.href} label={homeHero.primaryCta.label} tone="dark" className="btn--solid hero-btn" arrow />
+              <a href={site.phone.href} className="hero-call type-button" aria-label={'Call ' + site.phone.display}>
+                <span>{`${homeHero.phoneCtaPrefix} ${site.phone.display}`}</span>
+              </a>
             </div>
           </div>
         </div>

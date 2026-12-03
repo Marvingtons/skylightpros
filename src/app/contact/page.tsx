@@ -64,7 +64,7 @@ export default function ContactPage() {
               </div>
               <div className="border-t border-ink-10 py-u-16">
                 <dt className="type-label-muted text-ink-60">{labels.hours}</dt>
-                {/* TODO(client): business hours (open question 4) */}
+                {/* from skylightpros.com/contact (see content/site.ts) */}
                 <dd className="type-body-lg mt-2">{site.hours}</dd>
               </div>
             </dl>

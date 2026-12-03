@@ -87,7 +87,7 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
      
       aria-roledescription="carousel"
       aria-label="Client testimonials"
-      className="bg-ink-glow-c relative overflow-clip pb-u-64 pt-section text-cream"
+      className="bg-ink-glow-c relative overflow-clip py-section text-cream"
     >
       {/* skylight shadow, inverted so it reads as faint light on the dark section */}
       <ShadowOverlay variant="skylight" tone="dark" opacity={0.09} />
@@ -95,9 +95,9 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
         <SectionLabel className="col-span-full">{label}</SectionLabel>
 
         <div className="col-span-full md:col-span-10 md:col-start-2">
-          <div ref={body} aria-live="polite" className="min-h-[14em] md:min-h-[8em]">
+          <div ref={body} aria-live="polite" className="min-h-[12em] md:min-h-[8em]">
             <figure>
-              <blockquote ref={quote} key={index} className="type-display-lg mx-auto max-w-[24em] !leading-[1.05]">
+              <blockquote ref={quote} key={index} className="type-display-lg mx-auto max-w-[24em] !leading-[1.15] max-md:!text-[23px] md:!leading-[1.05]">
                 <p>“{t.quote}”</p>
               </blockquote>
               <figcaption data-meta className="mt-u-48 flex flex-col items-center gap-2">
@@ -109,7 +109,7 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
 
           {!single && (
             <div data-reveal="fade-up" className="mx-auto mt-u-64 flex max-w-md items-center justify-between border-t border-cream-30 pt-u-16">
-              <button type="button" className="link-line type-button" onClick={() => go(-1)} aria-label="Previous testimonial">
+              <button type="button" className="link-line type-button min-h-11 min-w-11" onClick={() => go(-1)} aria-label="Previous testimonial">
                 {testimonialsSection.prev}
               </button>
               <p className="type-label tabular-nums" aria-label={`Testimonial ${index + 1} of ${items.length}`}>
@@ -125,7 +125,7 @@ export function Testimonials({ items = testimonials, startAt = 0, label = testim
                 </span>
                 <span className="text-cream-70"> / {pad(items.length)}</span>
               </p>
-              <button type="button" className="link-line type-button" onClick={() => go(1)} aria-label="Next testimonial">
+              <button type="button" className="link-line type-button min-h-11 min-w-11 justify-end" onClick={() => go(1)} aria-label="Next testimonial">
                 {testimonialsSection.next}
               </button>
             </div>

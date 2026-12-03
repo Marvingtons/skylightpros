@@ -8,12 +8,13 @@ import { RevealText } from '@/components/motion/RevealText';
 import { Gallery } from '@/components/projects/Gallery';
 import { Button } from '@/components/ui/Button';
 import { TextRoll } from '@/components/ui/TextRoll';
-import { projects } from '@/content/projects';
+import { realProjects as projects } from '@/content/projects';
 import { cta, site } from '@/content/site';
 import { pageMetadata } from '@/lib/seo';
 
 type Params = { params: { slug: string } };
 
+// real projects only: placeholders (isPlaceholder) have no detail page until real jobs replace them
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -22,7 +23,8 @@ export const dynamicParams = false;
 export function generateMetadata({ params }: Params): Metadata {
   const p = projects.find((x) => x.slug === params.slug);
   if (!p) return {};
-  const loc = p.location.charAt(0) + p.location.slice(1).toLowerCase().replace(/ (\w)/g, (m) => m.toUpperCase());
+  const where = p.location ?? '';
+  const loc = where.charAt(0) + where.slice(1).toLowerCase().replace(/ (\w)/g, (m) => m.toUpperCase());
   return pageMetadata({ title: `${p.name}, ${loc}`, description: p.summary, path: '/projects/' + p.slug });
 }
 
@@ -34,11 +36,6 @@ export default function ProjectPage({ params }: Params) {
 
   return (
     <main id="main">
-      {process.env.NODE_ENV === 'development' && p.placeholder && (
-        <p role="note" className="type-label fixed inset-x-0 top-14 z-40 bg-daylight px-gutter py-2 text-center text-ink md:top-16">
-          PLACEHOLDER PROJECT: replace with real job photos before launch.
-        </p>
-      )}
 
       {/* full-bleed hero image */}
       <section data-hero data-align="bottom-left" aria-labelledby="project-title" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink text-cream">
@@ -62,7 +59,7 @@ export default function ProjectPage({ params }: Params) {
       <section data-align="split" aria-label="Project details" className="relative bg-cream py-section text-ink">
         <div className="grid-site gap-y-u-64">
           <dl data-reveal="stagger" className="col-span-full md:col-span-4">
-            {[{ label: 'Location', value: p.location.charAt(0) + p.location.slice(1).toLowerCase() }, ...p.spec].map((row) => (
+            {[...(p.location ? [{ label: 'Location', value: p.location.charAt(0) + p.location.slice(1).toLowerCase() }] : []), ...(p.spec ?? [])].map((row) => (
               <div key={row.label} className="grid grid-cols-2 gap-x-grid border-t border-ink-10 py-3 last:border-b">
                 <dt className="type-label-muted text-ink-60">{row.label}</dt>
                 <dd className="type-body capitalize">{row.value}</dd>
@@ -73,7 +70,7 @@ export default function ProjectPage({ params }: Params) {
             <RevealText as="p" className="type-display-md">
               {p.summary}
             </RevealText>
-            <p data-reveal="fade-up" className="type-body-lg mt-u-48 max-w-[52ch]">{p.story}</p>
+            {p.story && <p data-reveal="fade-up" className="type-body-lg mt-u-48 max-w-[52ch]">{p.story}</p>}
             <div data-reveal="stagger" className="mt-u-48 flex flex-wrap items-center gap-x-u-32 gap-y-u-16">
               <Button href={cta.quote.href} label="Plan a project like this" tone="dark" arrow />
               <Button href={site.phone.href} label={'Call ' + site.phone.display} variant="text" tone="dark" />

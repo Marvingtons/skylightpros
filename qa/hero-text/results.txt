@@ -1,0 +1,200 @@
+PASS  1440x900: headline 2 lines, no two overlap (line boxes 706.8–778.8, 783.1–855.1)
+PASS  1440x900: headline 72.0px, line-height 1.060, tracking -0.010em, text-wrap balance
+PASS  1440x900: headline size 72.0px (want 72.0)
+PASS  1440x900: no text-shadow in the hero
+PASS  1440x900: no backdrop pseudo-elements behind the copy
+PASS  1440x900: eyebrow 12px / 0.18em / 600 / rgb(61, 52, 32), 16.0px above the headline
+PASS  1440x900: subline 18px / 1.45 / rgb(30, 27, 22)
+PASS  1440x900: call link underline drawn by the text (offset 6px, 1px)
+PASS  1440x900: fade is one full-width linear band, bottom 38.0% (want 38%)
+PASS  1440x900: nothing overflows horizontally (scrollWidth 1440)
+PASS  1440x900: hero text edges 50.4 / 1389.6 vs header container 50.4 / 1389.6
+PASS  1440x900: right column 440.0px wide (max 440)
+PASS  1440x900: button bottom 836.0 on the headline's last baseline 836.1
+PASS  1440x900: last baseline 63.9px above the hero's bottom (want 64)
+PASS  1440x900: button and call link on one row, centred (Δ -0.0px), 28.0px apart
+PASS  1440x900: subline 24.0px above the actions row
+PASS  1440x900: 364.8px between the columns (min 64)
+PASS  1440x900: header lockup links home ("Skylight Pros, home"), mark 44px (want 44), aria-hidden
+PASS  1440x900: lockup centred as a unit (centre 720.0)
+PASS  1440x900 @1s: headline contrast 11.91:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 @1s: eyebrow contrast 7.40:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @1s: subline contrast 11.49:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @1s: call link contrast 12.53:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @6s: headline contrast 9.71:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 @6s: eyebrow contrast 6.23:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @6s: subline contrast 8.72:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @6s: call link contrast 10.64:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @11s: headline contrast 11.73:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 @11s: eyebrow contrast 8.47:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @11s: subline contrast 12.57:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @11s: call link contrast 13.10:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @15s: headline contrast 9.34:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 @15s: eyebrow contrast 5.16:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @15s: subline contrast 9.40:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @15s: call link contrast 12.38:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @20s: headline contrast 9.26:1 (min 3:1, vs darkest 5% behind it)
+PASS  1440x900 @20s: eyebrow contrast 7.06:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @20s: subline contrast 10.87:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900 @20s: call link contrast 12.08:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1440x900: no page errors
+PASS  1024x768: headline 2 lines, no two overlap (line boxes 611.7–663.7, 666.0–718.0)
+PASS  1024x768: headline 51.2px, line-height 1.060, tracking -0.010em, text-wrap balance
+PASS  1024x768: headline size 51.2px (want 51.2)
+PASS  1024x768: no text-shadow in the hero
+PASS  1024x768: no backdrop pseudo-elements behind the copy
+PASS  1024x768: eyebrow 12px / 0.18em / 600 / rgb(61, 52, 32), 16.0px above the headline
+PASS  1024x768: subline 18px / 1.45 / rgb(30, 27, 22)
+PASS  1024x768: call link underline drawn by the text (offset 6px, 1px)
+PASS  1024x768: fade is one full-width linear band, bottom 38.0% (want 38%)
+PASS  1024x768: nothing overflows horizontally (scrollWidth 1024)
+PASS  1024x768: hero text edges 35.8 / 988.2 vs header container 35.8 / 988.2
+PASS  1024x768: right column 440.0px wide (max 440)
+PASS  1024x768: button bottom 704.0 on the headline's last baseline 704.0
+PASS  1024x768: last baseline 64.0px above the hero's bottom (want 64)
+PASS  1024x768: button and call link on one row, centred (Δ 0.0px), 28.0px apart
+PASS  1024x768: subline 24.0px above the actions row
+PASS  1024x768: 146.9px between the columns (min 64)
+PASS  1024x768: header lockup links home ("Skylight Pros, home"), mark 44px (want 44), aria-hidden
+PASS  1024x768: lockup centred as a unit (centre 512.0)
+PASS  1024x768 @1s: headline contrast 12.61:1 (min 3:1, vs darkest 5% behind it)
+PASS  1024x768 @1s: eyebrow contrast 8.21:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @1s: subline contrast 11.74:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @1s: call link contrast 12.52:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @6s: headline contrast 9.97:1 (min 3:1, vs darkest 5% behind it)
+PASS  1024x768 @6s: eyebrow contrast 6.92:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @6s: subline contrast 9.28:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @6s: call link contrast 11.10:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @11s: headline contrast 11.64:1 (min 3:1, vs darkest 5% behind it)
+PASS  1024x768 @11s: eyebrow contrast 8.42:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @11s: subline contrast 9.54:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @11s: call link contrast 13.13:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @15s: headline contrast 9.46:1 (min 3:1, vs darkest 5% behind it)
+PASS  1024x768 @15s: eyebrow contrast 4.95:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @15s: subline contrast 8.06:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @15s: call link contrast 13.43:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @20s: headline contrast 9.26:1 (min 3:1, vs darkest 5% behind it)
+PASS  1024x768 @20s: eyebrow contrast 6.78:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @20s: subline contrast 11.32:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768 @20s: call link contrast 12.45:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  1024x768: no page errors
+PASS  390x844: headline 2 lines, no two overlap (line boxes 551.6–588.6, 590.8–627.8)
+PASS  390x844: headline 37.0px, line-height 1.060, tracking -0.010em, text-wrap balance
+PASS  390x844: headline size 37.0px (want 37.0)
+PASS  390x844: no text-shadow in the hero
+PASS  390x844: no backdrop pseudo-elements behind the copy
+PASS  390x844: eyebrow 12px / 0.18em / 600 / rgb(61, 52, 32), 16.0px above the headline
+PASS  390x844: subline 18px / 1.45 / rgb(30, 27, 22)
+PASS  390x844: call link underline drawn by the text (offset 6px, 1px)
+PASS  390x844: fade is one full-width linear band, bottom 56.0% (want 56.00000000000001%)
+PASS  390x844: nothing overflows horizontally (scrollWidth 390)
+PASS  390x844: copy starts at 61.6% of the hero (inside the bottom 44%: ≥ 56%)
+PASS  390x844: 20px sides, button full width (350px), 48px tall
+PASS  390x844: call link centred, 44px target, its text 16.0px below the button
+PASS  390x844: subline 24.0px above the actions
+PASS  390x844: header lockup links home ("Skylight Pros, home"), mark 34px (want 34), aria-hidden
+PASS  390x844: lockup centred as a unit (centre 195.0)
+PASS  390x844: lockup 28.9px from the menu / call buttons, "SAN DIEGO" shown
+PASS  390x844 @1s: headline contrast 9.69:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 @1s: eyebrow contrast 7.43:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @1s: subline contrast 13.26:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @1s: call link contrast 12.71:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @6s: headline contrast 10.79:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 @6s: eyebrow contrast 5.46:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @6s: subline contrast 10.69:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @6s: call link contrast 11.96:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @11s: headline contrast 8.21:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 @11s: eyebrow contrast 6.07:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @11s: subline contrast 10.34:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @11s: call link contrast 12.03:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @15s: headline contrast 10.22:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 @15s: eyebrow contrast 6.70:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @15s: subline contrast 13.14:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @15s: call link contrast 12.84:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @20s: headline contrast 10.82:1 (min 3:1, vs darkest 5% behind it)
+PASS  390x844 @20s: eyebrow contrast 6.77:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @20s: subline contrast 11.86:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844 @20s: call link contrast 11.65:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  390x844: no page errors
+PASS  360x740: headline 2 lines, no two overlap (line boxes 449.8–485.8, 488.0–524.0)
+PASS  360x740: headline 36.0px, line-height 1.060, tracking -0.010em, text-wrap balance
+PASS  360x740: headline size 36.0px (want 36.0)
+PASS  360x740: no text-shadow in the hero
+PASS  360x740: no backdrop pseudo-elements behind the copy
+PASS  360x740: eyebrow 12px / 0.18em / 600 / rgb(61, 52, 32), 16.0px above the headline
+PASS  360x740: subline 18px / 1.45 / rgb(30, 27, 22)
+PASS  360x740: call link underline drawn by the text (offset 6px, 1px)
+PASS  360x740: fade is one full-width linear band, bottom 56.0% (want 56.00000000000001%)
+PASS  360x740: nothing overflows horizontally (scrollWidth 360)
+PASS  360x740: copy starts at 56.5% of the hero (inside the bottom 44%: ≥ 56%)
+PASS  360x740: 20px sides, button full width (320px), 48px tall
+PASS  360x740: call link centred, 44px target, its text 16.0px below the button
+PASS  360x740: subline 24.0px above the actions
+PASS  360x740: header lockup links home ("Skylight Pros, home"), mark 34px (want 34), aria-hidden
+PASS  360x740: lockup centred as a unit (centre 180.0)
+PASS  360x740: lockup 14.1px from the menu / call buttons, "SAN DIEGO" shown
+PASS  360x740 @1s: headline contrast 10.20:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 @1s: eyebrow contrast 6.43:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @1s: subline contrast 11.33:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @1s: call link contrast 12.69:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @6s: headline contrast 9.82:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 @6s: eyebrow contrast 4.58:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @6s: subline contrast 10.62:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @6s: call link contrast 11.90:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @11s: headline contrast 8.12:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 @11s: eyebrow contrast 6.64:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @11s: subline contrast 9.86:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @11s: call link contrast 11.92:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @15s: headline contrast 9.59:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 @15s: eyebrow contrast 6.09:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @15s: subline contrast 12.51:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @15s: call link contrast 12.73:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @20s: headline contrast 9.67:1 (min 3:1, vs darkest 5% behind it)
+PASS  360x740 @20s: eyebrow contrast 5.75:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @20s: subline contrast 11.74:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740 @20s: call link contrast 11.56:1 (min 4.5:1, vs darkest 5% behind it)
+PASS  360x740: no page errors
+PASS  footer lockup: mark 40px (want 40), links home
+
+fade stops (40/75/100%): as built; band as built
+worst contrast per element over the five shots:
+  1440x900 headline: 9.26:1 (@20s)
+  1440x900 eyebrow: 5.16:1 (@15s)
+  1440x900 subline: 8.72:1 (@6s)
+  1440x900 call link: 10.64:1 (@6s)
+  1024x768 headline: 9.26:1 (@20s)
+  1024x768 eyebrow: 4.95:1 (@15s)
+  1024x768 subline: 8.06:1 (@15s)
+  1024x768 call link: 11.10:1 (@6s)
+  390x844 headline: 8.21:1 (@11s)
+  390x844 eyebrow: 5.46:1 (@6s)
+  390x844 subline: 10.34:1 (@11s)
+  390x844 call link: 11.65:1 (@20s)
+  360x740 headline: 8.12:1 (@11s)
+  360x740 eyebrow: 4.58:1 (@6s)
+  360x740 subline: 9.86:1 (@11s)
+  360x740 call link: 11.56:1 (@20s)
+
+screenshots:
+  qa/hero-text/1440x900-01s.png
+  qa/hero-text/1440x900-06s.png
+  qa/hero-text/1440x900-11s.png
+  qa/hero-text/1440x900-15s.png
+  qa/hero-text/1440x900-20s.png
+  qa/hero-text/1024x768-01s.png
+  qa/hero-text/1024x768-06s.png
+  qa/hero-text/1024x768-11s.png
+  qa/hero-text/1024x768-15s.png
+  qa/hero-text/1024x768-20s.png
+  qa/hero-text/390x844-01s.png
+  qa/hero-text/390x844-06s.png
+  qa/hero-text/390x844-11s.png
+  qa/hero-text/390x844-15s.png
+  qa/hero-text/390x844-20s.png
+  qa/hero-text/360x740-01s.png
+  qa/hero-text/360x740-06s.png
+  qa/hero-text/360x740-11s.png
+  qa/hero-text/360x740-15s.png
+  qa/hero-text/360x740-20s.png
+
+ALL PASS

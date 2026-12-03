@@ -104,7 +104,7 @@ export function MobileMenu() {
       aria-modal="true"
       aria-label="Menu"
       aria-hidden={!menuOpen}
-      className="invisible fixed inset-0 z-[60] flex flex-col bg-ink text-cream opacity-0 md:hidden"
+      className="invisible fixed inset-0 z-[60] flex flex-col bg-ink text-cream opacity-0 lg:hidden"
     >
       {/* mirrors the mobile header: close where the menu button was, wordmark centred */}
       <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-gutter">
@@ -115,10 +115,10 @@ export function MobileMenu() {
       </div>
 
       <nav aria-label="Mobile" className="px-gutter pt-u-64">
-        <ul className="flex flex-col gap-u-16">
+        <ul className="flex flex-col gap-1">
           {[{ label: 'Home', href: '/' }, ...nav].map((item) => (
             <li key={item.href} className="line-mask">
-              <Link href={item.href} data-menu-link className="type-display-xl block" onClick={close}>
+              <Link href={item.href} data-menu-link className="type-display-xl flex min-h-[52px] items-center" onClick={close}>
                 {item.label}
               </Link>
             </li>
@@ -131,13 +131,13 @@ export function MobileMenu() {
         <div className="grid grid-cols-2 gap-x-grid border-t border-cream-30 pt-u-16">
           <div>
             <p className="type-label-muted text-cream-70">Call</p>
-            <a href={site.phone.href} className="type-body mt-2 block tabular-nums">
+            <a href={site.phone.href} className="type-body mt-1 flex min-h-11 items-center tabular-nums">
               {site.phone.display}
             </a>
           </div>
           <div>
             <p className="type-label-muted text-cream-70">Email</p>
-            <a href={'mailto:' + site.email} className="type-body mt-2 block break-all">
+            <a href={'mailto:' + site.email} className="type-body mt-1 flex min-h-11 items-center break-all">
               {site.email}
             </a>
           </div>

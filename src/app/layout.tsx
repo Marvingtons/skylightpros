@@ -7,6 +7,7 @@ import { PageTransition } from '@/components/motion/PageTransition';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { ScrollReset } from '@/components/motion/ScrollReset';
 import { ViewCursor } from '@/components/motion/ViewCursor';
+import { PlaceholderWarning } from '@/components/dev/PlaceholderWarning';
 import { site } from '@/content/site';
 import { fontVariables } from '@/lib/fonts';
 import { preloaderHeadScript } from '@/lib/preloader-key';
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ViewCursor />
             <PageTransition />
             <div className="grain" aria-hidden="true" />
+            {process.env.NODE_ENV === 'development' && <PlaceholderWarning />}
           </UIProvider>
         </SmoothScroll>
       </body>

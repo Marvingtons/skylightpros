@@ -15,13 +15,16 @@ type Props = {
   priority?: boolean;
 };
 
-/** Large-format card: image, serif name, location label and a "View project" roll link. Whole card is one link. */
+/**
+ * Large-format card: image, serif name, location label and a "View project" roll link. Whole card is
+ * one link. Placeholder (isPlaceholder): room type and one line of copy, no link.
+ */
 export function ProjectCard({ project, aspect = 'aspect-[4/3]', sizes = '(min-width: 768px) 50vw, 100vw', tone = 'light', headingLevel: H = 'h3', priority = false }: Props) {
-  return (
-    <article className="group">
-      <Link href={'/projects/' + project.slug} className="block">
-        {/* Pass 4: inner parallax, 1.05 hover scale (1.2s lux), desktop VIEW cursor */}
-        <div data-cursor="view">
+  const real = !project.isPlaceholder;
+  const inner = (
+    <>
+        {/* Pass 4: inner parallax, 1.05 hover scale (1.2s lux), desktop VIEW cursor (real projects) */}
+        <div data-cursor={real ? 'view' : undefined}>
           <RevealImage className={aspect + ' w-full'} clip={!priority}>
             <Parallax>
               <Picture
@@ -37,12 +40,23 @@ export function ProjectCard({ project, aspect = 'aspect-[4/3]', sizes = '(min-wi
         </div>
         <div data-reveal="fade-up" className="mt-u-16 flex items-start justify-between gap-u-16">
           <div>
-            <p className={'type-label ' + (tone === 'light' ? 'text-cream-70' : 'text-ink-60')}>{project.location}</p>
-            <H className="type-display-md mt-2">{project.name}</H>
+            {real && project.location && <p className={'type-label ' + (tone === 'light' ? 'text-cream-70' : 'text-ink-60')}>{project.location}</p>}
+            <H className={'type-display-md' + (real ? ' mt-2' : '')}>{project.name}</H>
+            {!real && <p className="type-body mt-2">{project.summary}</p>}
           </div>
-          <span className={'link-line type-button mt-1 shrink-0 ' + (tone === 'light' ? 'text-cream' : 'text-ink')}>{projectsSection.cardLink}</span>
+          {real && <span className={'link-line type-button mt-1 shrink-0 ' + (tone === 'light' ? 'text-cream' : 'text-ink')}>{projectsSection.cardLink}</span>}
         </div>
-      </Link>
+    </>
+  );
+  return (
+    <article className="group">
+      {real ? (
+        <Link href={'/projects/' + project.slug} className="block">
+          {inner}
+        </Link>
+      ) : (
+        inner
+      )}
     </article>
   );
 }

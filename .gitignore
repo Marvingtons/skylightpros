@@ -30,3 +30,4 @@ public/images/overlays/*.png
 _source/
 media-upload/
 public/video/
+.next-final/

@@ -17,7 +17,7 @@ export function TrustStrip({ tone = 'cream' }: { tone?: 'cream' | 'ink' }) {
   const run = (copy: number) => (
     <ul className="flex shrink-0 items-center" aria-hidden={copy > 0 || undefined}>
       {items.map((label) => (
-        <li key={label} className="type-label-muted flex items-center whitespace-nowrap">
+        <li key={label} className="trust-item flex items-center whitespace-nowrap">
           <span className="px-u-16">{label}</span>
           <span aria-hidden="true" className={'h-[3px] w-[3px] rounded-full ' + (dark ? 'bg-cream-70' : 'bg-ink-60')} />
         </li>
@@ -29,7 +29,7 @@ export function TrustStrip({ tone = 'cream' }: { tone?: 'cream' | 'ink' }) {
       <div className="grid-site max-md:hidden">
         <ul data-reveal="stagger" className={'col-span-full flex justify-center border-y md:col-span-10 md:col-start-2 ' + rule}>
           {items.map((label, i) => (
-            <li key={label} className={'type-label flex min-h-[72px] flex-1 items-center justify-center px-u-16 py-u-16 text-center ' + (i > 0 ? 'border-l ' + rule : '')}>
+            <li key={label} className={'trust-item flex min-h-[72px] flex-1 basis-0 items-center justify-center px-u-16 py-u-16 text-center ' + 'border-l ' + rule + (i === 0 ? ' !border-l-transparent' : '')}>
               {label}
             </li>
           ))}
@@ -45,7 +45,7 @@ export function TrustStrip({ tone = 'cream' }: { tone?: 'cream' | 'ink' }) {
       </div>
       <ul className={'hidden border-t px-gutter max-md:motion-reduce:block ' + rule}>
         {items.map((label) => (
-          <li key={label} className={'type-label-muted border-b py-u-16 ' + rule}>
+          <li key={label} className={'trust-item border-b py-u-16 ' + rule}>
             {label}
           </li>
         ))}

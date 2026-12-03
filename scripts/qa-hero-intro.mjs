@@ -3,8 +3,8 @@
 //  - screenshots at 700 / 1400 / 1900 / 2900 / 3600 / 9000 ms from intro start, 1440×900, 390×844, 360×740
 //  - intro background is #050505 (bottom centre pixel) at 700 and 1400ms; fade and text sit at opacity 0
 //  - stacking: poster < video < fade < intro overlay < hero text
-//  - no cream-fade pixels above the 30% line (desktop) / 48% line (phones)
-//  - phones: logo inside the screen with ≥24px clear each side, copy inside the bottom 42%, 44px
+//  - no cream-fade pixels above the 38% line (≥1024px) / 56% line (below)
+//  - phones: logo inside the screen with ≥24px clear each side, copy inside the bottom 44%, 44px
 //    targets, two-line headline, nothing overflowing horizontally
 //  - hand-off: top 40% of the frame (no UI there) compared just before and after the overlay leaves
 //  - video still playing at 9000 ms; scroll locked during the intro; header hidden until hand-off
@@ -194,11 +194,11 @@ for (const [w, h] of SIZES) {
     let max = 0;
     for (let i = 0; i < a.length; i++) max = Math.max(max, Math.abs(a[i] - b[i]));
     const below = meanDiff(await region(withFade, w, h, h - 20, 20), await region(noFade, w, h, h - 20, 20));
-    const want = phone ? 0.48 : 0.3;
+    const want = w < 1024 ? 0.56 : 0.38;
     check(Math.abs(band.share - want) < 0.005 && max === 0 && below > 5, `${w}x${h}: fade is the bottom ${(band.share * 100).toFixed(1)}% (want ${want * 100}%), max diff above its line ${max}, mean diff in the bottom 20px ${below.toFixed(1)}`);
   }
 
-  // layout: no horizontal overflow; phones: copy in the bottom 42%, 44px targets, two-line headline
+  // layout: no horizontal overflow; phones: copy in the bottom 44%, 44px targets, two-line headline
   {
     const L = await page.evaluate(() => {
       const r = (e) => e.getBoundingClientRect();
@@ -225,11 +225,11 @@ for (const [w, h] of SIZES) {
     check(L.scroll <= w && L.over.length === 0, `${w}x${h}: nothing overflows horizontally (scrollWidth ${L.scroll}${L.over.length ? '; ' + L.over.join(', ') : ''})`);
     check(L.h1.lines === 2 && !L.h1.clip, `${w}x${h}: headline ${L.h1.fs.toFixed(1)}px / line-height ${(L.h1.lh / L.h1.fs).toFixed(2)}, ${L.h1.lines} lines, not clipped`);
     if (phone) {
-      check(L.copyTop >= L.hero * 0.58, `${w}x${h}: copy starts at ${((L.copyTop / L.hero) * 100).toFixed(1)}% of the hero (inside the bottom 42%: ≥ 58%)`);
+      check(L.copyTop >= L.hero * 0.56, `${w}x${h}: copy starts at ${((L.copyTop / L.hero) * 100).toFixed(1)}% of the hero (inside the bottom 44%: ≥ 56%)`);
       check(L.btn.h >= 44 && Math.abs(L.btn.l - 20) < 1 && Math.abs(L.btn.w - (w - 40)) < 1, `${w}x${h}: button full width (${L.btn.w}px at x ${L.btn.l}), ${L.btn.h}px tall`);
       check(L.call.h >= 44 && Math.abs(L.call.c - w / 2) < 1, `${w}x${h}: call link centred, ${L.call.h}px tall`);
       const [menu, logo, callIcon] = L.hdr;
-      check(L.hdr.length === 3 && menu.h >= 44 && menu.w >= 44 && callIcon.h >= 44 && callIcon.w >= 44 && Math.abs(logo.x - w / 2) < 1, `${w}x${h}: header is menu · centred wordmark · call icon, 44px targets (${L.hdr.map((e) => `${e.label} ${Math.round(e.w)}×${Math.round(e.h)}`).join(' · ')})`);
+      check(L.hdr.length === 3 && menu.h >= 44 && menu.w >= 44 && callIcon.h >= 44 && callIcon.w >= 44 && Math.abs(logo.x - w / 2) < 1, `${w}x${h}: header is menu · centred logo lockup · call icon, 44px targets (${L.hdr.map((e) => `${e.label} ${Math.round(e.w)}×${Math.round(e.h)}`).join(' · ')})`);
     }
   }
 
@@ -240,8 +240,8 @@ for (const [w, h] of SIZES) {
   check(!again.overlay && !again.locked, `${w}x${h}: reload in the same session skips the intro`);
 
   // readability on each shot (repeat visit: video + UI at once)
-  const els = ['#hero-title', '[data-hero-ui] .type-label', '[data-hero-ui] .hero-sub', '[data-hero-ui] .hero-call'];
-  const MIN = { '#hero-title': 3, '[data-hero-ui] .type-label': 4.5, '[data-hero-ui] .hero-sub': 4.5, '[data-hero-ui] .hero-call': 4.5 };
+  const els = ['#hero-title', '[data-hero-ui] .hero-eyebrow', '[data-hero-ui] .hero-sub', '[data-hero-ui] .hero-call'];
+  const MIN = { '#hero-title': 3, '[data-hero-ui] .hero-eyebrow': 4.5, '[data-hero-ui] .hero-sub': 4.5, '[data-hero-ui] .hero-call': 4.5 };
   for (const [name, sec] of SHOTS) {
     await page.evaluate(async (sec) => {
       const v = document.querySelector('section[data-hero] video');
@@ -254,7 +254,7 @@ for (const [w, h] of SIZES) {
     const full = await page.screenshot();
     await fs.writeFile(`${OUT}/${w}x${h}-shot-${name.replace(' ', '-')}.png`, full);
     // the same frame with the text hidden (the cream fade stays) to sample what sits behind it
-    await page.addStyleTag({ content: '#hero-title, [data-hero-ui] .type-label, [data-hero-ui] .hero-sub, [data-hero-ui] .hero-call { color: transparent !important }', }).then((h) => h.evaluate((n) => n.setAttribute('data-qa', '')));
+    await page.addStyleTag({ content: '#hero-title, [data-hero-ui] .hero-eyebrow, [data-hero-ui] .hero-sub, [data-hero-ui] .hero-call { color: transparent !important }', }).then((h) => h.evaluate((n) => n.setAttribute('data-qa', '')));
     const bg = await page.screenshot();
     await page.evaluate(() => document.querySelector('style[data-qa]')?.remove());
     const report = [];

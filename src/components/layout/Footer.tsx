@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRef } from 'react';
+import { LogoLockup } from '@/components/ui/Logo';
 import { TextRoll } from '@/components/ui/TextRoll';
 import { footer, nav, site, trust } from '@/content/site';
 import { gsap, prefersReducedMotion } from '@/lib/gsap';
@@ -28,13 +29,16 @@ export function Footer() {
   return (
     <footer ref={root} className="bg-ink-glow-bl relative overflow-clip pb-24 text-cream md:pb-u-32" aria-label="Site footer">
       <div ref={inner}>
-      <div className="grid-site pt-u-128">
+      <div className="grid-site pt-section">
+        <div data-reveal="fade-up" className="col-span-full mb-u-64 justify-self-start">
+          <LogoLockup className="logo-lockup--footer transition-opacity duration-500 hover:opacity-80" />
+        </div>
         <p data-reveal="fade-up" className="type-label-muted col-span-full text-cream-70">{footer.lead}</p>
         <a
           data-reveal="fade-up"
           data-reveal-delay="0.1"
           href={site.phone.href}
-          className="roll-trigger col-span-full mt-u-24 justify-self-start font-display text-[clamp(44px,8.4vw,128px)] leading-none tracking-[-0.032em] tabular-nums hover:text-daylight"
+          className="roll-trigger col-span-full mt-u-24 max-w-full justify-self-start whitespace-nowrap font-display text-[clamp(30px,10.2vw,128px)] leading-none tracking-[-0.032em] tabular-nums hover:text-daylight"
           aria-label={'Call ' + site.phone.display}
         >
           <TextRoll>{site.phone.display}</TextRoll>
@@ -42,12 +46,12 @@ export function Footer() {
       </div>
 
       <div data-reveal="stagger" className="grid-site mt-u-96 gap-y-u-48 border-t border-cream-30 pt-u-32">
-        <nav aria-label="Footer" className="col-span-2 md:col-span-3">
+        <nav aria-label="Footer" className="col-span-full md:col-span-3 md:max-[899px]:col-span-full">
           <p className="type-label-muted text-cream-70">Explore</p>
           <ul className="mt-u-16 space-y-1">
             {[{ label: 'Home', href: '/' }, ...nav].map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="link-draw type-button py-1.5">
+                <Link href={item.href} className="link-draw type-button min-w-11 py-1.5">
                   {item.label}
                 </Link>
               </li>
@@ -55,13 +59,13 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="col-span-2 md:col-span-3">
+        <div className="col-span-full md:col-span-3 md:max-[899px]:col-span-full">
           <p className="type-label-muted text-cream-70">Contact</p>
           <address className="type-body mt-u-16 flex flex-col items-start not-italic">
-            <a href={site.phone.href} className="inline-block min-h-[24px] py-1 tabular-nums hover:text-daylight">
+            <a href={site.phone.href} className="flex min-h-11 items-center tabular-nums hover:text-daylight">
               {site.phone.display}
             </a>
-            <a href={'mailto:' + site.email} className="inline-block min-h-[24px] break-all py-1 hover:text-daylight">
+            <a href={'mailto:' + site.email} className="flex min-h-11 items-center break-all hover:text-daylight">
               {site.email}
             </a>
             <span className="block pt-2 text-cream-70">
@@ -72,12 +76,12 @@ export function Footer() {
           </address>
         </div>
 
-        <div className="col-span-full md:col-span-3">
+        <div className="col-span-full md:col-span-3 md:max-[899px]:col-span-full">
           <p className="type-label-muted text-cream-70">Service area</p>
           <p className="type-body mt-u-16">{site.serviceArea}</p>
         </div>
 
-        <div className="col-span-full md:col-span-3">
+        <div className="col-span-full md:col-span-3 md:max-[899px]:col-span-full">
           <p className="type-label-muted text-cream-70">Credentials</p>
           {/* TODO(replace): text badges until real VELUX / BBB logo files exist */}
           <ul className="mt-u-16 flex flex-wrap gap-2">
@@ -91,10 +95,10 @@ export function Footer() {
       </div>
 
       <div data-reveal="fade-up" className="grid-site mt-u-96 items-end">
-        <p className="type-label-muted col-span-2 text-cream-70 md:col-span-6">
+        <p className="type-label-muted col-span-full text-cream-70 md:col-span-6">
           © {year} {site.name}. All rights reserved.
         </p>
-        <ul className="col-span-2 flex justify-end gap-u-24 md:col-span-6">
+        <ul className="col-span-full flex gap-u-24 md:col-span-6 md:justify-end">
           {footer.legal.map((l) => (
             <li key={l.href}>
               <Link href={l.href} className="link-draw type-button py-1.5 text-cream-70 transition-colors duration-500 hover:text-cream">

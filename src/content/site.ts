@@ -20,8 +20,9 @@ export const site = {
   },
   serviceArea: 'Serving all of San Diego County',
   areaServed: 'San Diego County, CA',
-  // TODO(client): business hours unknown (open question 4)
-  hours: 'Hours: TBD',
+  // Source: the client's current contact page, https://skylightpros.com/contact ("Hours: Monday –
+  // Friday, 8:00am – 4:00pm"), read 2026-12-03. Weekend hours are not stated there.
+  hours: 'Monday – Friday, 8:00am – 4:00pm',
   // TODO(client): years in business. Current site says both "20+" and "30+" (open question 1).
   // Leave null to hide every years mention across the site.
   yearsInBusiness: null as number | null,
@@ -43,10 +44,25 @@ export const cta = {
 };
 
 // Trust signals. Text badges until real logo files exist (open question 3).
+/**
+ * Footer credentials. `confirmed: false` badges stay hidden until the client confirms them; then set
+ * their `confirmed` to true (or SHOW_UNCONFIRMED_BADGES to true to preview them all).
+ */
+export const SHOW_UNCONFIRMED_BADGES = false;
+const badges = [
+  { label: 'Certified VELUX Specialist', confirmed: true },
+  { label: 'BBB Accredited', confirmed: true },
+  // TODO(client): confirm these three before showing them
+  { label: 'Google Reviews', confirmed: false },
+  { label: 'Angi', confirmed: false },
+  { label: 'Award Winning', confirmed: false },
+];
 export const trust = {
   // TODO(replace): swap text badges for real VELUX / BBB logo files
   badgesArePlaceholders: true,
-  footerBadges: ['Certified VELUX Specialist', 'BBB Accredited Business', 'Google Reviews', 'Angi', 'Award Winning'],
+  badges,
+  /** the badges the footer shows */
+  footerBadges: badges.filter((b) => b.confirmed || SHOW_UNCONFIRMED_BADGES).map((b) => b.label),
   strip: [
     { label: 'Certified VELUX Specialist' },
     { label: 'BBB Accredited' },

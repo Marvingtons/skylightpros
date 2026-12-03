@@ -80,6 +80,11 @@
   .type-body {
     @apply font-sans text-body font-normal;
   }
+  /* Final pass: running text never wider than ~62 characters */
+  .type-body:where(p),
+  .type-body-lg:where(p) {
+    max-width: 62ch;
+  }
   .type-label {
     @apply font-sans text-label font-bold uppercase;
   }
@@ -278,6 +283,21 @@
     transform: scaleX(1);
   }
 
+  /* Final pass: on touch-size screens every text link / nav link / button is a 44px target. The
+     text sits at the bottom of the box (next to its underline); the extra height extends upward. */
+  @media (max-width: 1023px) {
+    .link-line,
+    .link-draw,
+    .nav-link,
+    .btn {
+      min-height: 44px;
+    }
+    .link-line,
+    .link-draw {
+      align-items: flex-end;
+    }
+  }
+
   /* --------------------------------------------------- light drift */
   .light-drift {
     pointer-events: none;
@@ -323,7 +343,60 @@
   }
 }
 
-/* Pass 4 — placeholder logo: the display serif, regular, tracked 0.18em (see components/ui/Logo) */
+/* Logo lockup (components/ui/Logo → LogoLockup): one-colour head mark 10px left of the serif
+   wordmark. Two-row grid: the mark is centred on the "SKYLIGHT PROS" line (row 1) only, "SAN DIEGO"
+   sits under the wordmark (row 2). Mark: 28px desktop / 24px mobile header, 40px footer. */
+.logo-lockup {
+  --mark-h: 28px;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  justify-items: center;
+  line-height: 0;
+}
+.logo-mark-slot {
+  grid-row: 1;
+  grid-column: 1;
+  display: block;
+  height: var(--mark-h);
+  line-height: 0;
+}
+.logo-lockup > .logo-word {
+  grid-row: 1;
+  grid-column: 2;
+}
+.logo-lockup > .logo-sub {
+  grid-row: 2;
+  grid-column: 2;
+}
+.logo-mark {
+  display: block;
+  height: var(--mark-h);
+  width: auto;
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .logo-lockup--header {
+    --mark-h: 24px;
+    min-height: 44px; /* tap target */
+    align-content: center;
+  }
+}
+@media (max-width: 379px) {
+  .logo-lockup--header > .logo-sub {
+    display: none;
+  }
+}
+.logo-lockup--footer {
+  --mark-h: 40px;
+}
+/* Home intro: the header's mark stays invisible until the flying head lands on it */
+html.sp-mark-pending [data-header-mark] {
+  visibility: hidden;
+}
+
+/* Text wordmark: the display serif, regular, tracked 0.18em (see components/ui/Logo) */
 .logo-word {
   font-family: var(--font-display);
   font-weight: 400;
@@ -337,9 +410,9 @@
   margin-top: 6px;
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 9px;
-  letter-spacing: 0.42em;
-  margin-right: -0.42em;
+  font-size: 12px; /* nothing under 12px */
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
   text-transform: uppercase;
   line-height: 1;
   opacity: 0.75;
@@ -541,57 +614,138 @@ html.sp-locked {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-/* Home hero cream fade: transparent at the top of its band, easing in to 0.7 at the very bottom.
-   Desktop: bottom 30% of the hero (the skylight glass, y 338 to 742 of 1076, stays untouched).
-   Phones: bottom 48%, behind the stacked copy. */
+/* Home hero cream fade: one linear band across the full width, even light with no edge or patch.
+   Specified as 0 / 0.35 at 40% / 0.7 at 75% / 0.85 at the bottom over the bottom 34% (≥1024px) or
+   50% (below). That left the eyebrow, subline and phone headline under their contrast minimums on
+   the bedroom (6s), coffee-mug (11s) and living-room (15s) shots (worst: eyebrow 1.62:1 at
+   1024×768, 15s), so, checked by scripts/qa-hero-text.mjs on all five shots:
+   - bottom two stops raised to 0.85 / 0.95 (cleared the 1440×900 subline at 15s, nothing more)
+   - 40% stop raised to 0.7
+   - band raised to 38% (≥1024px) / 56% (below)
+   The skylight glass (y 338 to 742 of 1076) stays nearly untouched: the band's top is transparent. */
 .hero-fade {
-  height: 48%;
+  --fade-2: 0.7;
+  --fade-3: 0.85;
+  --fade-4: 0.95;
+  --fade-h: 56%;
+  height: var(--fade-h);
   background: linear-gradient(
     180deg,
     rgba(244, 238, 226, 0) 0%,
-    rgba(244, 238, 226, 0.03) 20%,
-    rgba(244, 238, 226, 0.1) 38%,
-    rgba(244, 238, 226, 0.22) 55%,
-    rgba(244, 238, 226, 0.38) 70%,
-    rgba(244, 238, 226, 0.55) 85%,
-    rgba(244, 238, 226, 0.7) 100%
+    rgba(244, 238, 226, var(--fade-2)) 40%,
+    rgba(244, 238, 226, var(--fade-3)) 75%,
+    rgba(244, 238, 226, var(--fade-4)) 100%
   );
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hero-fade {
-    height: 30%;
+    --fade-h: 38%;
   }
 }
-@media (max-width: 767px) {
+
+/* Home hero copy. No shadows, no backdrops: the fade alone carries the contrast. */
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  /* the call link's 44px target already holds ~15px of air under its text */
+  padding: 0 20px calc(8px + env(safe-area-inset-bottom));
+}
+.hero-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #3d3420;
+}
+.hero-title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 9.5vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.hero-sub {
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #1e1b16;
+}
+.hero-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+.hero-btn {
+  min-height: 48px;
+}
+.hero-call {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #1e1b16;
+}
+@media (max-width: 1023px) {
+  /* the 16px gap is from the button to the link's text: its 44px target reaches up to the button */
+  .hero-call {
+    margin-top: calc((1.2em - 44px) / 2);
+  }
+}
+.hero-call span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+@media (hover: hover) {
+  .hero-call:hover span {
+    text-decoration-thickness: 2px;
+  }
+}
+@media (min-width: 1024px) {
   .hero-copy {
-    display: block;
-    padding-left: 20px;
-    padding-right: 20px;
-    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    column-gap: 64px;
+    padding: 0 var(--gutter);
   }
   .hero-title {
-    font-size: clamp(32px, 10.26vw, 44px); /* 40px at 390 wide */
-    line-height: 1;
+    font-size: clamp(2.75rem, 5vw, 4.75rem);
   }
-}
-/* a soft cream patch behind each copy group only (never the glass, never the full width): a
-   blurred box hugging the text, so the footage still reads around and between the groups */
-.hero-plate {
-  position: relative; /* no isolation: both patches sit under all of the hero copy (z -1 in [data-hero-ui]) */
-}
-.hero-plate::before {
-  content: '';
-  position: absolute;
-  inset: -26px -34px;
-  z-index: -1;
-  border-radius: 48px;
-  background: rgba(244, 238, 226, 0.72);
-  filter: blur(22px);
-  pointer-events: none;
-}
-/* hero copy that misses 4.5:1 on some shot of the footage gets a soft cream halo (not a bigger fade) */
-.hero-glow {
-  text-shadow: 0 0 12px rgba(244, 238, 226, 0.9);
+  .hero-head {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  /* the headline's last baseline sits 64px above the hero's bottom … --below-baseline is the
+     distance from the last baseline to the bottom of a 1.06 line box in Newsreader,
+     (1.06 - ascent + descent) / 2 em from the font's metrics (checked by scripts/qa-hero-text.mjs) */
+  .hero-title {
+    --below-baseline: 0.297em;
+    margin-bottom: calc(64px - var(--below-baseline));
+  }
+  /* … and so does the button's bottom */
+  .hero-side {
+    flex: 0 1 440px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-bottom: 64px;
+  }
+  .hero-sub {
+    margin-top: 0;
+  }
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
 }
 /* hero primary button on the pale footage: solid dark, cream label */
 .btn.btn--solid {
@@ -623,6 +777,51 @@ html.sp-locked {
   }
 }
 
+/* Process step tabs (components/home/Process): 44px square-ish targets, tabular numbers */
+.process-tab {
+  display: flex;
+  height: 44px;
+  min-width: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid rgba(33, 26, 25, 0.16);
+  background: rgba(249, 244, 238, 0.85);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: theme('colors.ink');
+  transition:
+    background-color 0.5s var(--ease-out3),
+    border-color 0.5s var(--ease-out3);
+}
+.process-tab.is-active {
+  border-color: theme('colors.daylight');
+  background: theme('colors.daylight');
+}
+@media (hover: hover) {
+  .process-tab:not(.is-active):hover {
+    border-color: rgba(33, 26, 25, 0.5);
+  }
+}
+
+/* Credentials row (components/home/TrustStrip): 13px tracked caps in ink at 80% (≥ 4.5:1 on cream) */
+.trust-item {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(33, 26, 25, 0.8);
+}
+.text-cream .trust-item,
+[data-tone='ink'] .trust-item {
+  color: rgba(249, 244, 238, 0.85);
+}
+
 /* Pass 4 — mobile trust marquee: two identical runs, the track moves one run's width */
 .marquee {
   animation: marquee 38s linear infinite;
@@ -635,5 +834,12 @@ html.sp-locked {
 @media (prefers-reduced-motion: reduce) {
   .marquee {
     animation: none;
+  }
+}
+
+/* Touch devices: no custom cursor / floating "VIEW" disc (ViewCursor also refuses to mount) */
+@media (hover: none) {
+  .view-cursor {
+    display: none !important;
   }
 }
