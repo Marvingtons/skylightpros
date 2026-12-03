@@ -12,7 +12,7 @@ import { realProjects as projects } from '@/content/projects';
 import { cta, site } from '@/content/site';
 import { pageMetadata } from '@/lib/seo';
 
-type Params = { params: { slug: string } };
+type Params = { params: Promise<{ slug: string }> };
 
 // real projects only: placeholders (isPlaceholder) have no detail page until real jobs replace them
 export function generateStaticParams() {
@@ -20,16 +20,18 @@ export function generateStaticParams() {
 }
 export const dynamicParams = false;
 
-export function generateMetadata({ params }: Params): Metadata {
-  const p = projects.find((x) => x.slug === params.slug);
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
   const where = p.location ?? '';
   const loc = where.charAt(0) + where.slice(1).toLowerCase().replace(/ (\w)/g, (m) => m.toUpperCase());
   return pageMetadata({ title: `${p.name}, ${loc}`, description: p.summary, path: '/projects/' + p.slug });
 }
 
-export default function ProjectPage({ params }: Params) {
-  const i = projects.findIndex((x) => x.slug === params.slug);
+export default async function ProjectPage({ params }: Params) {
+  const { slug } = await params;
+  const i = projects.findIndex((x) => x.slug === slug);
   if (i === -1) notFound();
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];

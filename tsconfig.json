@@ -39,6 +39,8 @@
     "node_modules",
     "scripts",
     "reference",
-    "qa"
+    "qa",
+    ".open-next",
+    ".wrangler"
   ]
 }

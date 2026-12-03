@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "skylightpros",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-03",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // lets the worker call itself (OpenNext uses it for internal requests); must match "name"
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "skylightpros"
+    }
+  ],
+  "upload_source_maps": true,
+  "observability": { "enabled": true }
+  // No "images" binding: the site does not use next/image (src/components/media/Picture.tsx serves
+  // pre-optimised AVIF/WebP from public/images/optimized) and next.config sets images.unoptimized.
+  // Runtime secrets (RESEND_API_KEY, QUOTE_TO_EMAIL, QUOTE_FROM_EMAIL) are set in the dashboard, not here.
+}
